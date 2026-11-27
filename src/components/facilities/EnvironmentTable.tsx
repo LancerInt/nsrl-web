@@ -75,9 +75,9 @@ export function EnvironmentTable() {
               {environments.map((environment) => (
                 <tr
                   key={environment.index}
-                  className="group border-b border-[var(--rule)] align-top transition-colors duration-400 last:border-b-0 hover:bg-canvas-sunken/70"
+                  className="group border-b border-[var(--rule)] align-top transition-colors duration-200 last:border-b-0 hover:bg-canvas-sunken/70"
                 >
-                  <td className="label-mono px-6 py-5 tabular-nums text-neutral-550 transition-colors duration-400 group-hover:text-ink-700">
+                  <td className="label-mono px-6 py-5 tabular-nums text-neutral-550 transition-colors duration-200 group-hover:text-ink-700">
                     {environment.index}
                   </td>
                   <th

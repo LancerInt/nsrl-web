@@ -13,7 +13,7 @@ import { SpecimenPlate } from "@/components/visuals/SpecimenPlate";
    supplies one frame for it. */
 
 /**
- * The single accredited site, presented as one full band.
+ * The single site, presented as one full band.
  *
  * `units` and `locations` share their ids, so the postal address is joined onto
  * the site here rather than duplicated in the content layer.
@@ -31,7 +31,7 @@ export function UnitWalk() {
           </div>
           <div className="col-span-12 lg:col-span-4 lg:col-start-9">
             <p className="text-small text-neutral-600">
-              Every division works from the same accredited site in Salem. What that buys is not
+              Every division works from the same site in Salem. What that buys is not
               convenience — it is that a study can change division without changing custodian.
             </p>
           </div>

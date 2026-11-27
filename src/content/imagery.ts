@@ -184,13 +184,15 @@ const library = {
     height: 1500,
   },
   divisionEcotoxicology: {
-    src: editorial("ecotoxicology-editorial.webp"),
-    /* The kit is specific that this depicts two separate research themes
-       side by side — aquatic and terrestrial — and is not a study protocol
-       in which one feeds the other. The alt text is written to match. */
-    alt: "Still life on a warm white bench: a glass tank of water holding two small fish, beside a separate glass box of soil with a rooted seedling, a pipette and a sample pot in front.",
-    width: 1122,
-    height: 1402,
+    src: nsrl("division-ecotoxicology.webp"),
+    /* Navy set, for one visual direction across every division page (the
+       warm-white kit still is retained in public/images/editorial/). The
+       two compartments are separate research themes — aquatic above,
+       terrestrial below — not a protocol in which one feeds the other, and
+       the alt text says so. Flagged for review by the scientific owner. */
+    alt: "NSRL illustration: two separate glass compartments on one steel stand — an aquatic tank holding small fish and water plants above, and a chamber of soil with a rooted seedling below.",
+    width: 1200,
+    height: 1500,
   },
   divisionEntomology: {
     src: nsrl("division-entomology.webp"),
@@ -205,10 +207,10 @@ const library = {
     height: 1500,
   },
   divisionToxicology: {
-    src: editorial("toxicology-editorial.webp"),
-    alt: "Still life on a warm white bench: a light microscope with a stained tissue section on the stage, two further stained slides on a ceramic tray, an amber vial, and an enlarged view of the section alongside.",
-    width: 1122,
-    height: 1402,
+    src: nsrl("division-toxicology.webp"),
+    alt: "NSRL illustration: a light microscope with a stained tissue section on the stage, a tray of stained slides, an amber vial marked NSRL, and glass panels showing outline drawings of a liver and lungs.",
+    width: 1200,
+    height: 1500,
   },
   divisionVivarium: {
     src: nsrl("division-vivarium.webp"),
@@ -329,7 +331,10 @@ export const divisionImage: Record<string, ImageKey> = {
 /** Single-slot placements, named so a call site never guesses. */
 export const downloadsImage: ImageKey = "downloadsEvidence";
 export const studyPackagesImage: ImageKey = "studyPackages";
-export const servicesOverviewImage: ImageKey = "servicesEditorial";
+/* The three lit trays — seedling, amber liquid, grain — beside "three
+   regulatory worlds". Navy set, replacing the warm-white kit still so the
+   Services page shares the site's one imagery direction. */
+export const servicesOverviewImage: ImageKey = "studyPackages";
 
 /* -------------------------------------------------------------------------- */
 
@@ -381,7 +386,7 @@ export const facilityGallery: ShowcaseFrame[] = [
     image: "facilitiesEcotoxicology",
     title: "Aquatic & terrestrial systems",
     caption:
-      "Plant growth chambers, flow-through aquatic systems and micro-applicators supporting twenty-six ecotoxicology species.",
+      "Plant growth chambers, flow-through aquatic systems and micro-applicators supporting aquatic and terrestrial test species.",
   },
   {
     image: "facilitiesMicrobiology",

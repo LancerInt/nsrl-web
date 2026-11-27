@@ -340,7 +340,7 @@ export function SiteHeader() {
                   aria-expanded={mobileOpen}
                   className={cn(
                     "grid h-11 w-11 place-items-center rounded-[var(--radius-control)] border transition-colors duration-200 lg:hidden",
-                    "border-ink-900/15 text-ink-900 hover:border-ink-900/40",
+                    "border-[var(--rule-strong)] text-ink-900 hover:border-ink-900/40",
                   )}
                 >
                   <Menu className="h-5 w-5" />

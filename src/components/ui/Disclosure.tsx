@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Plus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -19,6 +19,8 @@ export function Disclosure({
   tone = "light",
   children,
   className,
+  anchorId,
+  actions,
 }: {
   title: React.ReactNode;
   meta?: React.ReactNode;
@@ -26,15 +28,34 @@ export function Disclosure({
   tone?: "light" | "deep";
   children: React.ReactNode;
   className?: string;
+  /**
+   * A stable `id` for the whole disclosure. When the URL hash names it —
+   * a search result linking straight to this group — it opens itself, so
+   * the reader lands on the methods rather than on a closed heading.
+   */
+  anchorId?: string;
+  /** Rendered at the foot of the open panel. */
+  actions?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   const deep = tone === "deep";
 
+  useEffect(() => {
+    if (!anchorId) return;
+    const sync = () => {
+      if (decodeURIComponent(window.location.hash.slice(1)) === anchorId) setOpen(true);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [anchorId]);
+
   return (
     <div
+      id={anchorId}
       className={cn(
-        "border-t",
+        "cap-target border-t",
         deep ? "border-white/12" : "border-[var(--rule)]",
         className,
       )}
@@ -47,7 +68,7 @@ export function Disclosure({
           aria-controls={`${id}-panel`}
           id={`${id}-trigger`}
           className={cn(
-            "group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-500",
+            "group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-200",
             deep ? "hover:text-ink-700" : "hover:text-ink-700",
           )}
         >
@@ -70,10 +91,10 @@ export function Disclosure({
           <span
             aria-hidden
             className={cn(
-              "grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-500 [transition-timing-function:var(--ease-out-expo)]",
+              "grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-[transform,border-color] duration-200 ease-[var(--ease-out-quart)]",
               deep
                 ? "border-white/20 group-hover:border-meniscus-300"
-                : "border-ink-900/15 group-hover:border-meniscus-500/60",
+                : "border-[var(--rule-strong)] group-hover:border-meniscus-500/60",
               open && "rotate-45",
             )}
           >
@@ -90,6 +111,7 @@ export function Disclosure({
         className="pb-8"
       >
         {children}
+        {actions ? <div className="mt-6">{actions}</div> : null}
       </div>
     </div>
   );

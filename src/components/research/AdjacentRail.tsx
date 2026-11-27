@@ -7,6 +7,7 @@ import { Section, SectionBody } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealText } from "@/components/ui/RevealText";
 import { ActionLink } from "@/components/ui/ActionLink";
+import { enquiryHref } from "@/lib/enquiry";
 
 /**
  * The divisions this one most often runs beside, plus the way out of the page.
@@ -18,9 +19,12 @@ import { ActionLink } from "@/components/ui/ActionLink";
 export function AdjacentRail({
   slugs,
   index,
+  division,
 }: {
   slugs: string[];
   index: string;
+  /** The page's own division, carried to the enquiry form. */
+  division: string;
 }) {
   const neighbours = slugs
     .map(getDiscipline)
@@ -48,19 +52,19 @@ export function AdjacentRail({
               <p className="label-mono text-neutral-600">Talk to a study director</p>
               <a
                 href={`tel:${contact.phoneHref}`}
-                className="mt-4 block font-display text-h2 text-ink-950 transition-colors duration-400 hover:text-ink-700"
+                className="mt-4 block font-display text-h2 text-ink-950 transition-colors duration-200 hover:text-ink-700"
               >
                 {contact.phoneDisplay}
               </a>
               <a
                 href={`mailto:${contact.email}`}
-                className="mt-2 block text-small text-neutral-600 transition-colors duration-400 hover:text-ink-700"
+                className="mt-2 block text-small text-neutral-600 transition-colors duration-200 hover:text-ink-700"
               >
                 {contact.email}
               </a>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <ActionLink href="/contact" variant="solid" >
+                <ActionLink href={enquiryHref({ division })} variant="solid">
                   Request a proposal
                 </ActionLink>
                 <ActionLink href="/research" variant="outline">
@@ -77,14 +81,14 @@ export function AdjacentRail({
                   href={`/research/${neighbour.slug}`}
                   data-reveal
                   style={{ "--reveal-delay": `${i * 0.07}s` } as React.CSSProperties}
-                  className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-5 border-t border-[var(--rule)] py-6 transition-colors duration-500 [transition-timing-function:var(--ease-out-expo)] hover:border-ink-900/40 sm:gap-x-8"
+                  className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-5 border-t border-[var(--rule)] py-6 transition-colors duration-200 [transition-timing-function:var(--ease-out-expo)] hover:border-ink-900/40 sm:gap-x-8"
                 >
-                  <span className="label-mono pt-2 tabular-nums text-neutral-550 transition-colors duration-400 group-hover:text-ink-700">
+                  <span className="label-mono pt-2 tabular-nums text-neutral-550 transition-colors duration-200 group-hover:text-ink-700">
                     {neighbour.index}
                   </span>
 
                   <span className="min-w-0">
-                    <span className="block font-display text-h1 text-ink-950 transition-colors duration-500 group-hover:text-ink-700">
+                    <span className="block font-display text-h1 text-ink-950 transition-colors duration-200 group-hover:text-ink-700">
                       {neighbour.name}
                     </span>
                     <span className="measure mt-3 block text-small text-neutral-600">
@@ -94,7 +98,7 @@ export function AdjacentRail({
 
                   <ArrowUpRight
                     aria-hidden
-                    className="mt-1.5 h-5 w-5 shrink-0 text-neutral-550 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-700"
+                    className="mt-1.5 h-5 w-5 shrink-0 text-neutral-550 transition-all duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-700"
                   />
                 </Link>
               </li>

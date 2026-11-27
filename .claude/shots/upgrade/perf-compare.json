@@ -1,0 +1,110 @@
+{
+  "/": {
+    "before": {
+      "lcpMs": 1208,
+      "tbtMs": 1114,
+      "cls": 0,
+      "jsKB": 250,
+      "totalKB": 783,
+      "dclMs": 354
+    },
+    "after": {
+      "lcpMs": 1404,
+      "tbtMs": 1373,
+      "cls": 0,
+      "jsKB": 212,
+      "totalKB": 794,
+      "dclMs": 408
+    }
+  },
+  "/research": {
+    "before": {
+      "lcpMs": 2848,
+      "tbtMs": 1386,
+      "cls": 0,
+      "jsKB": 248,
+      "totalKB": 677,
+      "dclMs": 339
+    },
+    "after": {
+      "lcpMs": 1012,
+      "tbtMs": 968,
+      "cls": 0,
+      "jsKB": 213,
+      "totalKB": 655,
+      "dclMs": 339
+    }
+  },
+  "/research/toxicology": {
+    "before": {
+      "lcpMs": 2120,
+      "tbtMs": 1011,
+      "cls": 0,
+      "jsKB": 255,
+      "totalKB": 713,
+      "dclMs": 328
+    },
+    "after": {
+      "lcpMs": 948,
+      "tbtMs": 809,
+      "cls": 0.001,
+      "jsKB": 213,
+      "totalKB": 687,
+      "dclMs": 318
+    }
+  },
+  "/services": {
+    "before": {
+      "lcpMs": 2320,
+      "tbtMs": 1118,
+      "cls": 0,
+      "jsKB": 242,
+      "totalKB": 665,
+      "dclMs": 330
+    },
+    "after": {
+      "lcpMs": 1108,
+      "tbtMs": 1001,
+      "cls": 0,
+      "jsKB": 213,
+      "totalKB": 683,
+      "dclMs": 353
+    }
+  },
+  "/downloads": {
+    "before": {
+      "lcpMs": 2044,
+      "tbtMs": 956,
+      "cls": 0,
+      "jsKB": 255,
+      "totalKB": 705,
+      "dclMs": 323
+    },
+    "after": {
+      "lcpMs": 964,
+      "tbtMs": 971,
+      "cls": 0,
+      "jsKB": 213,
+      "totalKB": 663,
+      "dclMs": 321
+    }
+  },
+  "/contact": {
+    "before": {
+      "lcpMs": 1976,
+      "tbtMs": 935,
+      "cls": 0,
+      "jsKB": 252,
+      "totalKB": 669,
+      "dclMs": 326
+    },
+    "after": {
+      "lcpMs": 1256,
+      "tbtMs": 945,
+      "cls": 0,
+      "jsKB": 208,
+      "totalKB": 645,
+      "dclMs": 326
+    }
+  }
+}

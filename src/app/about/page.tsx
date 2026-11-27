@@ -19,7 +19,7 @@ import { AccreditationSummary } from "@/components/about/AccreditationSummary";
 import { MilestoneStair } from "@/components/about/MilestoneStair";
 
 const description =
-  "NSRL is a one-stop preclinical contract research organisation in Tamil Nadu: seven scientific divisions under one quality system, one archive and one chain of custody, governed by OECD GLP and NABL ISO/IEC 17025 accreditation.";
+  "NSRL is a one-stop preclinical contract research organisation in Tamil Nadu: seven scientific divisions under one quality system, one archive and one chain of custody.";
 
 export const metadata: Metadata = pageMetadata({
   title: "About NSRL — one laboratory, seven divisions",
@@ -76,10 +76,13 @@ export default function AboutPage() {
         meta={[
           { label: "Legal name", value: site.legalName },
           { label: "Divisions", value: String(disciplines.length) },
-          { label: "Certificates on file", value: String(accreditations.length) },
+          ...(accreditations.length
+            ? [{ label: "Certificates on file", value: String(accreditations.length) }]
+            : []),
         ]}
         visual={<AboutHeroVisual />}
         aside={
+          governing.length ? (
           <div className="card-elevated p-6">
             <h2 className="label-mono text-neutral-550">Governed by</h2>
             <dl className="mt-4">
@@ -112,6 +115,7 @@ export default function AboutPage() {
               ))}
             </dl>
           </div>
+          ) : undefined
         }
       />
 

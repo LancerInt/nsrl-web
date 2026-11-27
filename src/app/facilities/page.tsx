@@ -16,12 +16,12 @@ import { InstrumentRegister } from "@/components/facilities/InstrumentRegister";
 import { AuditNote } from "@/components/facilities/AuditNote";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Facilities — 150,000 sq ft of Accredited Laboratory",
+  title: "Facilities — One Laboratory Site in Salem",
   description:
-    "NSRL's accredited laboratory in Salem, Tamil Nadu: a single site housing toxicology, chemistry, ecotoxicology, entomology, microbiology and the vivarium, with 70+ clean rooms, inhalation suites and 450+ instruments.",
+    "NSRL's laboratory in Salem, Tamil Nadu: a single site housing toxicology, chemistry, ecotoxicology, entomology, microbiology and the vivarium, with controlled animal housing, inhalation suites and an analytical instrument estate.",
   path: "/facilities",
   keywords: [
-    "GLP laboratory facilities India",
+    "preclinical laboratory facilities India",
     "environmentally controlled vivarium",
     "inhalation toxicity chambers",
     "ecotoxicology test systems",
@@ -45,7 +45,7 @@ export default function FacilitiesPage() {
       <PageHero
         eyebrow="The facility"
         title="Facilities and equipment"
-        lead="A single accredited laboratory in Salem, Tamil Nadu. Chemistry, toxicology, ecotoxicology, entomology, microbiology and the vivarium share one site — which is the whole reason a study can change division without changing custodian."
+        lead="A single laboratory in Salem, Tamil Nadu. Chemistry, toxicology, ecotoxicology, entomology, microbiology and the vivarium share one site — which is the whole reason a study can change division without changing custodian."
         crumbs={[{ label: "Home", href: "/" }, { label: "Facilities" }]}
         meta={[
           ...(space

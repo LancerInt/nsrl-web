@@ -6,7 +6,7 @@ import {
   disciplinesByFamily,
 } from "@/content/disciplines";
 import { pageMetadata } from "@/lib/seo";
-import { pad, slugify } from "@/lib/utils";
+import { capabilityAnchor, pad, slugify } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import {
@@ -19,13 +19,13 @@ import { AccreditationMatrix } from "@/components/research/AccreditationMatrix";
 import { methodCount } from "@/components/research/variation";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Scientific Divisions | Accredited Research Departments",
+  title: "Scientific Divisions | Research Departments",
   description:
-    "The NSRL research divisions — toxicology, ecotoxicology, chemistry, microbiology, entomology, the vivarium and custom studies — with the accreditations each works under.",
+    "The NSRL research divisions — toxicology, ecotoxicology, chemistry, microbiology, entomology, the vivarium and custom studies — with the methods, guidelines and test systems each one covers.",
   path: "/research",
   keywords: [
     "preclinical research divisions",
-    "GLP toxicology laboratory",
+    "toxicology laboratory",
     "ecotoxicology testing",
     "medical device testing",
     "contract research organisation India",
@@ -41,24 +41,42 @@ const citedGuidelines = new Set(
   disciplines.flatMap((discipline) => discipline.guidelines ?? []),
 ).size;
 
-/* The finder's index, assembled on the server. `terms` is every string a
-   sponsor might plausibly search for — method names, guideline numbers,
-   species and instruments — flattened once here so the client ships one
-   string per division rather than the whole capability tree. */
+/* The finder's index, assembled on the server. Each searchable string keeps
+   what it is — a method, a capability group, a guideline, a species, an
+   instrument — and where it lives on the division page, so a result can say
+   *what* matched and link straight to it. Only these strings cross into the
+   client bundle, not the capability trees or body copy. */
 const finderEntries: FinderEntry[] = disciplines.map((discipline) => ({
   slug: discipline.slug,
   name: discipline.name,
   family: discipline.family,
   summary: discipline.summary,
   terms: [
-    discipline.shortName ?? "",
-    ...discipline.capabilities.flatMap((group) => [group.title, ...group.items]),
-    ...(discipline.guidelines ?? []),
-    ...(discipline.species ?? []),
-    ...(discipline.instruments ?? []),
-  ]
-    .join(" ")
-    .toLowerCase(),
+    ...discipline.capabilities.flatMap((group) => [
+      { text: group.title, kind: "Capability group" as const, anchor: capabilityAnchor(group.title) },
+      ...group.items.map((item) => ({
+        text: item,
+        kind: "Method" as const,
+        group: group.title,
+        anchor: capabilityAnchor(group.title),
+      })),
+    ]),
+    ...(discipline.guidelines ?? []).map((text) => ({
+      text,
+      kind: "Guideline" as const,
+      anchor: "specifications",
+    })),
+    ...(discipline.species ?? []).map((text) => ({
+      text,
+      kind: (discipline.speciesLabel ?? "Species") as string,
+      anchor: "specifications",
+    })),
+    ...(discipline.instruments ?? []).map((text) => ({
+      text,
+      kind: "Instrument" as const,
+      anchor: "specifications",
+    })),
+  ],
 }));
 
 const finderFamilies: FinderFamily[] = disciplineFamilies.map((family) => ({

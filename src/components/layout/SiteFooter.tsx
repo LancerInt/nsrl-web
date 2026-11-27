@@ -94,12 +94,6 @@ export function SiteFooter() {
           </p>
           <div className="flex items-center gap-5">
             <Link
-              href="/downloads"
-              className="inline-flex min-h-9 items-center text-micro text-ink-200 transition-colors duration-200 hover:text-white"
-            >
-              Accreditations
-            </Link>
-            <Link
               href="/contact"
               className="inline-flex min-h-9 items-center text-micro text-ink-200 transition-colors duration-200 hover:text-white"
             >

@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealText } from "@/components/ui/RevealText";
 import { ActionLink } from "@/components/ui/ActionLink";
+import { enquiryHref } from "@/lib/enquiry";
 
 /**
  * Closing band for a sector page: the next action on the left, the rest of the
@@ -42,7 +43,7 @@ export function SectorClosing({ industry }: { industry: Industry }) {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <ActionLink href="/contact" variant="solid" >
+            <ActionLink href={enquiryHref({ sector: industry.slug })} variant="solid">
               Request a proposal
             </ActionLink>
             <ActionLink href="/products" variant="outline">
@@ -53,13 +54,13 @@ export function SectorClosing({ industry }: { industry: Industry }) {
           <div className="mt-6 flex flex-wrap items-baseline gap-x-10 gap-y-3 border-t border-[var(--rule)] pt-8">
             <a
               href={`tel:${contact.phoneHref}`}
-              className="font-display text-h2 text-ink-950 transition-colors duration-400 hover:text-ink-700"
+              className="font-display text-h2 text-ink-950 transition-colors duration-200 hover:text-ink-700"
             >
               {contact.phoneDisplay}
             </a>
             <a
               href={`mailto:${contact.email}`}
-              className="text-small text-neutral-600 underline decoration-ink-900/25 underline-offset-4 transition-colors duration-400 hover:text-ink-950 hover:decoration-ink-900"
+              className="text-small text-neutral-600 underline decoration-ink-900/25 underline-offset-4 transition-colors duration-200 hover:text-ink-950 hover:decoration-ink-900"
             >
               {contact.email}
             </a>
@@ -74,18 +75,18 @@ export function SectorClosing({ industry }: { industry: Industry }) {
               <li key={entry.slug}>
                 <Link
                   href={`/services/${entry.slug}`}
-                  className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 border-t border-[var(--rule)] py-6 transition-colors duration-500 hover:border-ink-900/40"
+                  className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 border-t border-[var(--rule)] py-6 transition-colors duration-200 hover:border-ink-900/40"
                 >
                   <span className="label-mono tabular-nums text-neutral-550">{entry.index}</span>
                   <span>
-                    <span className="block font-display text-h2 text-ink-950 transition-colors duration-400 group-hover:text-ink-700">
+                    <span className="block font-display text-h2 text-ink-950 transition-colors duration-200 group-hover:text-ink-700">
                       {entry.name}
                     </span>
                     <span className="mt-2 block text-small text-neutral-600">{entry.summary}</span>
                   </span>
                   <ArrowRight
                     aria-hidden
-                    className="h-4 w-4 self-center text-neutral-550 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-x-1 group-hover:text-ink-700"
+                    className="h-4 w-4 self-center text-neutral-550 transition-all duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-x-1 group-hover:text-ink-700"
                   />
                 </Link>
               </li>

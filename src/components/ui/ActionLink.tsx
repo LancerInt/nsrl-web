@@ -16,7 +16,8 @@ type Size = "default" | "compact";
 const base =
   "group/action relative inline-flex shrink-0 items-center justify-center gap-2 rounded-[var(--radius-control)] " +
   "font-sans font-medium tracking-[0] whitespace-nowrap " +
-  "transition-[background-color,color,border-color,box-shadow] duration-200 ease-[var(--ease-out-quart)]";
+  "transition-[background-color,color,border-color,box-shadow] duration-200 ease-[var(--ease-out-quart)] " +
+  "disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 
 const sizing: Record<Size, string> = {
   default: "h-[var(--control-h)] px-6 text-[0.9375rem]",
@@ -31,17 +32,17 @@ const sizing: Record<Size, string> = {
  */
 const styles: Record<Variant, Record<Tone, string>> = {
   solid: {
-    light: "bg-ink-900 text-white hover:bg-ink-700",
-    deep: "bg-white text-ink-950 hover:bg-ink-50",
+    light: "bg-ink-900 text-white hover:bg-ink-700 active:bg-ink-950",
+    deep: "bg-white text-ink-950 hover:bg-ink-50 active:bg-ink-100",
   },
   outline: {
     light:
-      "border border-ink-900/20 text-ink-900 hover:border-meniscus-500 hover:bg-meniscus-500/6 hover:text-ink-800",
-    deep: "border border-white/30 text-white hover:border-white hover:bg-white/10",
+      "border border-ink-900/20 bg-canvas-raised/0 text-ink-900 hover:border-meniscus-500 hover:bg-meniscus-500/6 hover:text-ink-800 active:bg-meniscus-500/12",
+    deep: "border border-white/30 text-white hover:border-white hover:bg-white/10 active:bg-white/15",
   },
   ghost: {
-    light: "text-ink-800 hover:bg-ink-900/6 hover:text-ink-950",
-    deep: "text-white hover:bg-white/10",
+    light: "text-ink-800 hover:bg-ink-900/6 hover:text-ink-950 active:bg-ink-900/10",
+    deep: "text-white hover:bg-white/10 active:bg-white/15",
   },
   /* The inline register. Underlined at rest so it reads as a link without a
      hover, and the accent is what the hover changes — matching the link
@@ -52,6 +53,25 @@ const styles: Record<Variant, Record<Tone, string>> = {
     deep: "text-white underline decoration-white/35 underline-offset-[5px] hover:text-meniscus-200 hover:decoration-meniscus-200",
   },
 };
+
+/**
+ * The same classes for a real `<button>` — the form submit, the search
+ * clear, the explorer's actions — so a button and a link-button side by side
+ * are indistinguishable in height, radius, weight and every state.
+ */
+export function buttonClasses({
+  variant = "solid",
+  tone = "light",
+  size = "default",
+  className,
+}: { variant?: Variant; tone?: Tone; size?: Size; className?: string } = {}) {
+  return cn(
+    base,
+    styles[variant][tone],
+    variant === "text" ? "h-auto gap-1.5 px-0 text-[0.9375rem]" : sizing[size],
+    className,
+  );
+}
 
 /**
  * The single call-to-action across the site. A plain, squared button in the

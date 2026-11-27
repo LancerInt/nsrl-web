@@ -5,7 +5,7 @@ import { heroImage, images, sectorCardImage } from "@/content/imagery";
 import { cn, numberWord } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { SpecimenPlate } from "@/components/visuals/SpecimenPlate";
+import { Plate } from "@/components/visuals/Plate";
 
 /**
  * The shallow projection of an industry this section renders.
@@ -132,22 +132,19 @@ function SectorTile({
         href={`/services/${sector.slug}`}
         className="group card-elevated card-interactive flex h-full flex-col overflow-hidden"
       >
-        <div className="relative aspect-[16/10] overflow-hidden">
-          <SpecimenPlate
-            src={image.src}
-            alt={image.alt}
-            position={image.position}
+        {/* The shared plate, inset in the card like a mounted print, so the
+            sector cards, the site record and the division pages frame their
+            artwork identically. */}
+        <div className="p-2 pb-0">
+          <Plate
+            image={image}
+            ratio="landscape"
+            className="shadow-none"
             sizes={
               isLead
                 ? "(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
                 : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             }
-          />
-          {/* A navy foot on every frame, so photographs of very different
-              exposure still hand off to the card below them the same way. */}
-          <span
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-900/55 to-transparent"
           />
         </div>
 

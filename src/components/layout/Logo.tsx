@@ -31,7 +31,7 @@ export function Logo({
         height={133}
         priority
         className={cn(
-          "h-9 w-auto transition-[filter] duration-500",
+          "h-9 w-auto transition-[filter] duration-200",
           tone === "deep" && "brightness-0 invert",
         )}
       />
@@ -45,7 +45,7 @@ export function Logo({
              the old cooler paper and stopped clearing this one. The ramp
              was retuned for the new palette; this was the one call site
              sitting close enough to the line to notice. */
-          tone === "deep" ? "border-white/20 text-ink-200" : "border-ink-900/15 text-neutral-550",
+          tone === "deep" ? "border-white/20 text-ink-200" : "border-[var(--rule-strong)] text-neutral-550",
         )}
       >
         Contract

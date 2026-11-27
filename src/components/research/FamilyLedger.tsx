@@ -168,7 +168,7 @@ function LedgerRow({ discipline, delay }: { discipline: Discipline; delay: numbe
 
       <ArrowUpRight
         aria-hidden
-        className="mt-2 hidden h-5 w-5 shrink-0 text-neutral-550 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-700 sm:block"
+        className="mt-2 hidden h-5 w-5 shrink-0 text-neutral-550 transition-all duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-700 sm:block"
       />
     </Link>
   );

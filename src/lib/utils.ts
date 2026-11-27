@@ -91,3 +91,12 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
+
+/**
+ * The anchor for one capability group on a division page. Shared by the
+ * ledger that renders the group and the research search that links to it,
+ * so a search result can never point at an anchor that does not exist.
+ */
+export function capabilityAnchor(groupTitle: string): string {
+  return `cap-${slugify(groupTitle)}`;
+}

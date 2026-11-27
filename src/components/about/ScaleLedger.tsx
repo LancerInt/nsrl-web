@@ -12,6 +12,8 @@ import { pad } from "@/lib/utils";
  * right-aligned on the same tabular axis, the way a record book is kept.
  */
 export function ScaleLedger() {
+  /* Hidden while there are no figures — see content/organisation.ts. */
+  if (!scaleStats.length) return null;
   return (
     <section className="relative bg-canvas-sunken py-[var(--section-y)]">
       <div className="shell">
@@ -42,7 +44,7 @@ export function ScaleLedger() {
               key={stat.label}
               data-reveal
               style={{ "--reveal-delay": `${i * 0.07}s` } as React.CSSProperties}
-              className="group grid grid-cols-12 items-baseline gap-x-[clamp(1rem,1.8vw,2rem)] gap-y-2 border-b border-[var(--rule)] py-[clamp(1.25rem,2.2vw,2rem)] transition-colors duration-500 hover:border-ink-900/40"
+              className="group grid grid-cols-12 items-baseline gap-x-[clamp(1rem,1.8vw,2rem)] gap-y-2 border-b border-[var(--rule)] py-[clamp(1.25rem,2.2vw,2rem)] transition-colors duration-200 hover:border-ink-900/40"
             >
               {/* Index inside the term. A bare <span> is not permitted as
                   a direct child of a `dl > div` grouping. */}

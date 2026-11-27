@@ -88,12 +88,16 @@ export function organisationJsonLd() {
       postalCode: location.postalCode,
       addressCountry: "IN",
     })),
-    hasCredential: accreditations.map((accreditation) => ({
-      "@type": "EducationalOccupationalCredential",
-      name: accreditation.name,
-      credentialCategory: accreditation.abbr,
-      recognizedBy: { "@type": "Organization", name: accreditation.issuer },
-    })),
+    ...(accreditations.length
+      ? {
+          hasCredential: accreditations.map((accreditation) => ({
+            "@type": "EducationalOccupationalCredential",
+            name: accreditation.name,
+            credentialCategory: accreditation.abbr,
+            recognizedBy: { "@type": "Organization", name: accreditation.issuer },
+          })),
+        }
+      : {}),
     contactPoint: [
       {
         "@type": "ContactPoint",

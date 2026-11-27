@@ -64,7 +64,7 @@ export function CredentialStrip({
                 key={credential.id}
                 data-reveal
                 style={{ "--reveal-delay": `${i * 0.08}s` } as React.CSSProperties}
-                className="group border-t border-[var(--rule)] py-6 transition-colors duration-500 hover:border-ink-900/40"
+                className="group border-t border-[var(--rule)] py-6 transition-colors duration-200 hover:border-ink-900/40"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                   <h3 className="font-display text-h2 text-ink-950">{credential.name}</h3>

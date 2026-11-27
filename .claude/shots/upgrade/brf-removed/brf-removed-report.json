@@ -1,0 +1,205 @@
+{
+  "label": "brf-removed",
+  "pages": {
+    "home": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 704,
+        "cls": 0,
+        "tbtMs": 806,
+        "jsKB": 213,
+        "totalKB": 878,
+        "requests": 76
+      }
+    },
+    "research": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 640,
+        "cls": 0,
+        "tbtMs": 782,
+        "jsKB": 213,
+        "totalKB": 677,
+        "requests": 65
+      }
+    },
+    "division": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 596,
+        "cls": 0,
+        "tbtMs": 539,
+        "jsKB": 213,
+        "totalKB": 684,
+        "requests": 54
+      }
+    },
+    "services": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 532,
+        "cls": 0,
+        "tbtMs": 518,
+        "jsKB": 213,
+        "totalKB": 682,
+        "requests": 51
+      }
+    },
+    "sector": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 448,
+        "cls": 0,
+        "tbtMs": 515,
+        "jsKB": 213,
+        "totalKB": 693,
+        "requests": 53
+      }
+    },
+    "downloads": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 352,
+        "cls": 0,
+        "tbtMs": 392,
+        "jsKB": 213,
+        "totalKB": 659,
+        "requests": 56
+      }
+    },
+    "contact": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 380,
+        "cls": 0,
+        "tbtMs": 423,
+        "jsKB": 213,
+        "totalKB": 657,
+        "requests": 50
+      }
+    },
+    "about": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 460,
+        "cls": 0,
+        "tbtMs": 437,
+        "jsKB": 213,
+        "totalKB": 657,
+        "requests": 51
+      }
+    },
+    "facilities": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 412,
+        "cls": 0,
+        "tbtMs": 437,
+        "jsKB": 213,
+        "totalKB": 896,
+        "requests": 56
+      }
+    },
+    "products": {
+      "desktop": {
+        "horizontalOverflowPx": 0
+      },
+      "tablet": {
+        "horizontalOverflowPx": 0
+      },
+      "mobile": {
+        "horizontalOverflowPx": 0
+      },
+      "hiddenWhileScrolling": 0,
+      "perf": {
+        "lcpMs": 252,
+        "cls": 0,
+        "tbtMs": 441,
+        "jsKB": 213,
+        "totalKB": 696,
+        "requests": 51
+      }
+    }
+  }
+}

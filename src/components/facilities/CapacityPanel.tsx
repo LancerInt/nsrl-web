@@ -12,6 +12,8 @@ import { RevealText } from "@/components/ui/RevealText";
  * specification sheet — rather than a marketing band — presents a number.
  */
 export function CapacityPanel() {
+  /* Hidden while there are no figures — see content/organisation.ts. */
+  if (!capacityStats.length) return null;
   return (
     <section
       className="relative isolate overflow-hidden bg-canvas-sunken py-[var(--section-y)] text-ink-950"

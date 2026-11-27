@@ -18,6 +18,8 @@ import { ActionLink } from "@/components/ui/ActionLink";
 export function AccreditationMatrix() {
   const held = new Set(disciplines.flatMap((discipline) => discipline.accreditationRefs));
   const columns = accreditations.filter((accreditation) => held.has(accreditation.id));
+  /* Nothing to cross-reference while the register is empty. */
+  if (!columns.length) return null;
 
   return (
     <Section tone="sunken" aria-labelledby="coverage">
@@ -88,7 +90,7 @@ export function AccreditationMatrix() {
               {disciplines.map((discipline) => (
                 <tr
                   key={discipline.slug}
-                  className="border-b border-[var(--rule)] transition-colors duration-500 hover:bg-canvas-raised"
+                  className="border-b border-[var(--rule)] transition-colors duration-200 hover:bg-canvas-raised"
                 >
                   <th scope="row" className="py-5 pr-6 font-normal">
                     <Link

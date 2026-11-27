@@ -65,27 +65,12 @@ reasons are worth carrying forward as a standard:
 
 ## Certificate previews
 
-`certificates/oecd-glp.webp` is page one of the GLP certificate linked from
-the Downloads register, rendered from that document and served locally
-rather than hot-linked.
+None. `certificates/oecd-glp.webp` was deleted on 27 Nov 2026: it was page
+one of a certificate held by **Bioscience Research Foundation,
+Kancheepuram** (the reference organisation), not NSRL, as were all four
+documents the register linked to. No BRF document may be served from this
+site.
 
-It is the only preview on the site. The other three records in
-`src/content/accreditations.ts` link to documents that were opened and
-checked, and each is a different credential from the one the record
-describes:
-
-- the **NABL ISO/IEC 17025** record links to an AYUSH State Licensing
-  Authority approval letter;
-- the **SIRO / DSIR** record links to a SENAVE Paraguay laboratory
-  registration;
-- the **CIBRC** record links to an AERB radioisotope facility registration.
-
-All four documents, including the GLP certificate, name **Bioscience
-Research Foundation, Kancheepuram** as the holder rather than NSRL. For
-GLP the credential type and issuing authority match the record exactly, so
-the preview is shown; for the other three they do not, so those records
-keep their text entry and no frame.
-
-Set `preview` on a record once its correct document is supplied. Render it
-the same way: page one of the actual file, exported to WebP at its real
-dimensions, with `width`/`height` recorded so the row reserves space.
+When NSRL supplies its own certificates, render page one of each actual
+file to WebP at its real dimensions, confirm the holder named on it is
+NSRL, and set `preview` on the record in `src/content/accreditations.ts`.

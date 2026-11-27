@@ -3,74 +3,100 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { disciplines } from "@/content/disciplines";
 import { industries } from "@/content/industries";
+import { sharedFoundations } from "@/content/organisation";
+import { divisionOptions, sectorOptions } from "@/content/enquiry-options";
 import { pageMetadata } from "@/lib/seo";
+import { capabilityAnchor, numberWord } from "@/lib/utils";
+import { methodCount } from "@/components/research/variation";
 import { HomeHero } from "@/components/home/HomeHero";
-import { AccreditationStrip } from "@/components/home/AccreditationStrip";
-import { IntegratedLab } from "@/components/home/IntegratedLab";
-import { DivisionIndex, type DivisionRow } from "@/components/home/DivisionIndex";
+import { VerifiedEvidence } from "@/components/home/VerifiedEvidence";
 import { SectorGrid, type SectorCard } from "@/components/home/SectorGrid";
-import { FacilityShowcase } from "@/components/home/FacilityShowcase";
+import { CapabilityExplorer, type ExplorerDivision } from "@/components/home/CapabilityExplorer";
+import { SiteRecord } from "@/components/home/SiteRecord";
+import { HomeEnquiry } from "@/components/home/HomeEnquiry";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata: Metadata = pageMetadata({
   title: `${site.name} — Complete Preclinical Research, Start to Finish`,
   description:
-    "NSRL is a one-stop preclinical contract research organisation with seven accredited scientific divisions — OECD GLP certified and NABL ISO/IEC 17025 accredited — serving the agrochemical, industrial chemical and food and feed additive sectors.",
+    "NSRL is a one-stop preclinical contract research organisation with seven scientific divisions under one quality system, serving the agrochemical, industrial chemical and food and feed additive sectors.",
   path: "/",
 });
 
-/**
- * Server-side projections.
- *
- * The discipline and industry modules are mostly long-form body copy,
- * capability trees and SEO strings that neither section reads. Narrowing each
- * record here keeps the sections honest about what they actually render, and
- * keeps the modules out of any client bundle if one of them ever needs to
- * become interactive.
+/*
+ * Server-side projections. The content modules carry long-form copy,
+ * capability trees and SEO strings these sections never read; narrowing each
+ * record here keeps them out of the explorer's client bundle.
  */
-const divisionRows: DivisionRow[] = disciplines.map((discipline) => ({
-  slug: discipline.slug,
-  index: discipline.index,
-  name: discipline.name,
-  family: discipline.family,
-  overview: discipline.overview,
-  claim: discipline.claim,
-}));
-
 const sectorCards: SectorCard[] = industries.map((industry) => ({
   slug: industry.slug,
   index: industry.index,
   name: industry.name,
   promise: industry.promise,
   summary: industry.summary,
-  /* The card shows four; trimming here keeps the rest off the wire. */
   frameworks: industry.frameworks.slice(0, 4),
 }));
 
+const explorerDivisions: ExplorerDivision[] = disciplines.map((d) => ({
+  slug: d.slug,
+  name: d.name,
+  shortName: d.shortName ?? d.name,
+  family: d.family,
+  overview: d.overview,
+  claim: { value: d.claim.value, label: d.claim.unit ?? "Key capability" },
+  methodCount: methodCount(d),
+  groups: d.capabilities.slice(0, 4).map((g) => ({ title: g.title, anchor: capabilityAnchor(g.title) })),
+  alongside: d.adjacent
+    .map((slug) => disciplines.find((x) => x.slug === slug))
+    .filter((x): x is (typeof disciplines)[number] => Boolean(x))
+    .map((x) => ({ slug: x.slug, name: x.name })),
+}));
+
 /**
- * The page is ordered around the question a prospective sponsor actually
- * arrives with — "can you run my programme?" — and answers it in the order
- * they ask it:
+ * The page answers a sponsor's questions in the order they ask them:
  *
- *   hero            what the laboratory does, and the recorded scale
- *   accreditation   whether the data will be accepted, with the certificates
- *   sectors         whether it works in my regulatory world  ← the first
- *                   real choice, so it comes before the science
- *   one laboratory  why a single custodian is the point
- *   divisions       which department owns my question
- *   facility        what the place is actually like
- *
- * The closing proposal action lives in the global footer rather than here;
- * one closing ask per page, not two.
+ *   hero               what the laboratory does, and its recorded scale
+ *   verified evidence  the certificates themselves — hidden until NSRL's own
+ *                      are on file (the reference organisation's were removed)
+ *   sectors            does it work in my regulatory world
+ *   capability         which divisions, and what they share (one explorer;
+ *                      this replaces two sections that both listed all seven)
+ *   on the record      the site; its figures and acceptance record show once
+ *                      NSRL supplies its own
+ *   enquiry            start, with the sector and division carried over
  */
 export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <AccreditationStrip />
+      <VerifiedEvidence />
       <SectorGrid sectors={sectorCards} />
-      <IntegratedLab />
-      <DivisionIndex divisions={divisionRows} />
-      <FacilityShowcase />
+
+      <section aria-labelledby="capability" className="bg-canvas-sunken py-[var(--section-y)]">
+        <div className="shell">
+          <div className="grid gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end">
+            <div>
+              <Eyebrow>Integrated capability</Eyebrow>
+              <h2 id="capability" className="mt-4 max-w-[20ch] font-display text-d2 text-ink-950">
+                {numberWord(disciplines.length, { capitalise: true })} divisions on one shared
+                foundation.
+              </h2>
+            </div>
+            <p className="max-w-[46ch] text-small text-neutral-600">
+              Most programmes are assembled from several vendors, and every boundary re-ships
+              material and re-validates methods. Here every division works to one quality system,
+              one sample record and one archive. Choose a division to see what it does and what it
+              shares.
+            </p>
+          </div>
+          <div className="mt-9">
+            <CapabilityExplorer divisions={explorerDivisions} foundations={[...sharedFoundations]} />
+          </div>
+        </div>
+      </section>
+
+      <SiteRecord />
+      <HomeEnquiry sectors={sectorOptions} divisions={divisionOptions} />
     </>
   );
 }

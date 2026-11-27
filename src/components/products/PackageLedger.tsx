@@ -99,12 +99,12 @@ function PackageRow({ pkg }: { pkg: StudyPackage; position: number }) {
                 <li key={division.slug}>
                   <Link
                     href={`/research/${division.slug}`}
-                    className="group inline-flex items-center gap-1.5 border-b border-ink-900/20 pb-1 font-display text-h3 text-ink-900 transition-colors duration-400 hover:border-ink-900/60 hover:text-ink-700"
+                    className="group inline-flex items-center gap-1.5 border-b border-ink-900/20 pb-1 font-display text-h3 text-ink-900 transition-colors duration-200 hover:border-ink-900/60 hover:text-ink-700"
                   >
                     {division.name}
                     <ArrowUpRight
                       aria-hidden
-                      className="h-4 w-4 transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="h-4 w-4 transition-transform duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </Link>
                 </li>

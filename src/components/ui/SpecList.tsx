@@ -35,7 +35,7 @@ export function SpecList({
         <li
           key={item}
           className={cn(
-            "group flex items-baseline gap-4 border-t py-3.5 transition-colors duration-400",
+            "group flex items-baseline gap-4 border-t py-3.5 transition-colors duration-200",
             deep
               ? "border-white/10 text-ink-100 hover:border-ink-900/40"
               : "border-[var(--rule)] text-ink-800 hover:border-ink-900/60/50",
@@ -44,7 +44,7 @@ export function SpecList({
           {numbered ? (
             <span
               className={cn(
-                "label-mono shrink-0 pt-1 tabular-nums transition-colors duration-400",
+                "label-mono shrink-0 pt-1 tabular-nums transition-colors duration-200",
                 deep
                   ? "text-ink-300 group-hover:text-ink-700"
                   : "text-neutral-550 group-hover:text-ink-700",
@@ -56,7 +56,7 @@ export function SpecList({
             <span
               aria-hidden
               className={cn(
-                "mt-2.5 h-1 w-1 shrink-0 rounded-full transition-colors duration-400",
+                "mt-2.5 h-1 w-1 shrink-0 rounded-full transition-colors duration-200",
                 deep
                   ? "bg-ink-300/50 group-hover:bg-meniscus-300"
                   : "bg-neutral-400 group-hover:bg-meniscus-500",

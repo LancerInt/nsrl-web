@@ -5,7 +5,6 @@
  * achievements but not the years they occurred, and inventing a founding date
  * would be the one thing a credibility-led site cannot afford.
  */
-import { accreditations } from "@/content/accreditations";
 
 export type Stat = {
   value: number;
@@ -17,67 +16,20 @@ export type Stat = {
   decimals?: number;
 };
 
-/** Headline scale — used on the homepage counter band. */
-export const scaleStats: Stat[] = [
-  {
-    value: 20000,
-    suffix: "+",
-    label: "GLP studies",
-    caption: "Studies completed and reported under Good Laboratory Practice.",
-  },
-  {
-    value: 275,
-    suffix: "+",
-    label: "Clients",
-    caption: "Clients supported through testing and research programmes.",
-  },
-  {
-    value: 50,
-    suffix: "+",
-    label: "Countries",
-    caption: "Countries to which our study reports have been supplied.",
-  },
-  {
-    /* Derived, never asserted. The register is the source of truth for how
-       many accreditations there are, so this figure cannot drift from the
-       documents actually published on /downloads. */
-    value: accreditations.length,
-    /* "& recognitions", because the four are not all accreditations: GLP is
-       a certification, NABL is an accreditation, and SIRO/DSIR and CIBRC are
-       recognitions. Totalling them under one word overstated what three of
-       them are. */
-    label: "Accreditations & recognitions",
-    caption: "Laboratory credentials issued by independent bodies.",
-  },
-];
+/**
+ * Headline scale (homepage hero band, About) and physical capacity
+ * (Facilities, homepage site record).
+ *
+ * Both are empty. Every figure they held — 20,000+ GLP studies, 275+
+ * clients, 50+ countries, 150,000 sq ft, 450+ instruments, 350+ staff,
+ * 70+ clean rooms — was the reference organisation's (brfchennai.com), and
+ * was removed on 27 Nov 2026 at the client's instruction. The bands that
+ * render them hide while these are empty; enter NSRL's own audited figures
+ * here and they return.
+ */
+export const scaleStats: Stat[] = [];
 
-/** Physical and human scale — used on the facilities page. */
-export const capacityStats: Stat[] = [
-  {
-    value: 150000,
-    suffix: " sq ft",
-    label: "Laboratory space",
-    caption: "At a single accredited site in Salem, Tamil Nadu",
-  },
-  {
-    value: 450,
-    suffix: "+",
-    label: "Instruments",
-    caption: "Analytical, environmental and in-life equipment in service",
-  },
-  {
-    value: 350,
-    suffix: "+",
-    label: "Professionals",
-    caption: "Scientists, veterinarians, analysts and quality staff",
-  },
-  {
-    value: 70,
-    suffix: "+",
-    label: "Clean rooms",
-    caption: "Environmentally controlled animal housing",
-  },
-];
+export const capacityStats: Stat[] = [];
 
 /* -------------------------------------------------------------------------- */
 /*  Positioning                                                               */
@@ -107,24 +59,12 @@ export const differentiators: Differentiator[] = [
   },
   {
     index: "02",
-    title: "Accreditation that travels",
-    body: "OECD GLP issued by NGCMA under the Department of Science and Technology means reports are accepted across every country in the OECD Mutual Acceptance of Data framework. NABL ISO/IEC 17025:2017 accreditation covers the technical dimension independently.",
-    metric: "OECD MAD",
-  },
-  {
-    index: "03",
-    title: "An acceptance record, not a promise",
-    body: "Reports issued by this laboratory have been submitted to and accepted by the US FDA, the EMA, and agencies in the UK, Japan, China, Brazil and India. Registration work includes India's first nano-fertiliser.",
-    metric: "FDA · EMA",
-  },
-  {
-    index: "04",
     title: "Welfare treated as data quality",
     body: "An explicit 3Rs framework — extended with rehabilitation — is not a compliance overlay. A stressed animal is a poor model, and the welfare programme exists because the science depends on it.",
     metric: "3Rs + R",
   },
   {
-    index: "05",
+    index: "03",
     title: "Evidence kept for a decade",
     body: "Raw data, blocks, slides and samples are archived for ten years on RAID servers held both on-site and off-site. A study is only defensible for as long as the material behind it survives.",
     metric: "10 years",
@@ -137,6 +77,8 @@ export const differentiators: Differentiator[] = [
 
 export type LifecycleStage = {
   index: string;
+  /** Which part of the study this stage belongs to, for grouped layouts. */
+  phase: "Before the study" | "During the study" | "After the study";
   title: string;
   body: string;
   detail?: string;
@@ -145,42 +87,49 @@ export type LifecycleStage = {
 export const studyLifecycle: LifecycleStage[] = [
   {
     index: "01",
+    phase: "Before the study",
     title: "Scope",
     body: "We start from the authority that will read the dossier, not from the study list. The endpoints, guidelines and species follow from that decision.",
     detail: "Regulatory strategy · guideline mapping · study design",
   },
   {
     index: "02",
+    phase: "Before the study",
     title: "Receipt",
     body: "Test items enter through a controlled Test Item Control Office with separate storage zones for pharmaceutical and non-pharmaceutical products. Sponsors receive confirmation within 48 hours.",
     detail: "TSC / TICO · segregated storage · 48-hour receipt",
   },
   {
     index: "03",
+    phase: "Before the study",
     title: "Characterise",
     body: "Identity, purity, concentration and stability are established in chemistry before a dose is prepared. Every number generated downstream depends on this step being right.",
     detail: "Identity · purity · stability guidance",
   },
   {
     index: "04",
+    phase: "During the study",
     title: "Conduct",
-    body: "Studies run in accredited facilities with continuous in-life monitoring and veterinary oversight. Divisions run in parallel where the science allows, which is where the timeline is actually won.",
+    body: "Studies run with continuous in-life monitoring and veterinary oversight. Divisions run in parallel where the science allows, which is where the timeline is actually won.",
     detail: "GLP conduct · in-life monitoring · parallel divisions",
   },
   {
     index: "05",
+    phase: "During the study",
     title: "Audit",
     body: "An independent Quality Assurance unit audits the study against the protocol and the GLP principles. QA reports to management, not to the study director.",
     detail: "Independent QA · protocol compliance · phase inspection",
   },
   {
     index: "06",
+    phase: "After the study",
     title: "Report",
     body: "Data are compiled into a study report written for the submitting authority, with the raw data traceable from every conclusion back to the instrument that produced it.",
     detail: "Traceable reporting · regulatory format",
   },
   {
     index: "07",
+    phase: "After the study",
     title: "Archive",
     body: "Raw data, specimens and reports are held for ten years with redundant backup on RAID servers, on-site and off-site.",
     detail: "10-year archive · on-site and off-site redundancy",
@@ -227,8 +176,8 @@ export const qualitySystems = [
   },
   {
     title: "Quality assurance",
-    subtitle: "NABL / ISO/IEC 17025",
-    body: "Our quality system incorporates NABL accreditation to ISO/IEC 17025 within the accredited scope, supported by independent inspections and documented reviews of procedures, records and reports.",
+    subtitle: "Independent review",
+    body: "Independent inspections and documented reviews of procedures, records and reports support the quality of every study.",
   },
 ];
 
@@ -277,8 +226,42 @@ export const milestones = [
     title: "International regulatory support",
     body: "Technical reports and study documentation prepared to support submissions to relevant regulatory authorities.",
   },
-  {
-    title: "NABL accreditation to ISO/IEC 17025:2017",
-    body: "Recognition of laboratory competence for the tests specified within the accredited scope.",
-  },
 ];
+
+/* -------------------------------------------------------------------------- */
+/*  What every division shares                                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The three things the homepage capability explorer draws as rails running
+ * under every division.
+ *
+ * Every sentence is restated from statements already made above — the
+ * `studyLifecycle` receipt, audit and archive stages and `qualitySystems` —
+ * so the explorer introduces no claim the rest of the site does not make.
+ * They are shared *infrastructure*, not steps: nothing here says a study
+ * passes through the divisions in any order.
+ */
+export const sharedFoundations = [
+  {
+    id: "quality",
+    title: "One quality system",
+    short: "Quality system",
+    body: "An independent Quality Assurance unit audits studies against the protocol and the GLP principles, and reports to management rather than to the study director.",
+    detail: "Independent QA · protocol compliance",
+  },
+  {
+    id: "record",
+    title: "One sample record",
+    short: "Sample record",
+    body: "Test items enter through a controlled Test Item Control Office, with documented receipt, identification, storage and handling that keep them traceable throughout each study.",
+    detail: "Test Item Control Office · segregated storage",
+  },
+  {
+    id: "archive",
+    title: "One archive",
+    short: "Archive",
+    body: "Raw data, specimens and reports are held for ten years, with redundant backup on RAID servers on-site and off-site.",
+    detail: "10-year retention · on-site and off-site",
+  },
+] as const;

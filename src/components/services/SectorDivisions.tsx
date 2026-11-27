@@ -56,7 +56,7 @@ export function SectorDivisions({ divisions }: { divisions: Discipline[] }) {
             >
               <Link
                 href={`/research/${division.slug}`}
-                className="group flex h-full flex-col border-t border-[var(--rule)] py-6 transition-colors duration-500 hover:border-ink-900/40"
+                className="group flex h-full flex-col border-t border-[var(--rule)] py-6 transition-colors duration-200 hover:border-ink-900/40"
               >
                 <span className="flex items-baseline justify-between gap-4">
                   <span className="label-mono tabular-nums text-ink-800">
@@ -65,7 +65,7 @@ export function SectorDivisions({ divisions }: { divisions: Discipline[] }) {
                   <span className="label-mono text-neutral-550">{division.family}</span>
                 </span>
 
-                <span className="mt-6 block font-display text-d4 text-ink-950 transition-colors duration-500 group-hover:text-ink-950">
+                <span className="mt-6 block font-display text-d4 text-ink-950 transition-colors duration-200 group-hover:text-ink-950">
                   {division.shortName ?? division.name}
                 </span>
 
@@ -78,7 +78,7 @@ export function SectorDivisions({ divisions }: { divisions: Discipline[] }) {
                   ) : null}
                   <ArrowUpRight
                     aria-hidden
-                    className="ml-auto h-4 w-4 transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="ml-auto h-4 w-4 transition-transform duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </span>
               </Link>

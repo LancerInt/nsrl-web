@@ -57,7 +57,7 @@ export function SectorBrief({ industry }: { industry: Industry }) {
       </div>
 
       {industry.proofPoint ? (
-        <div className="egrid mt-[clamp(2rem,3.5vw,3rem)] gap-y-8 border-t border-ink-900/15 pt-[clamp(1.5rem,2.5vw,2.25rem)]">
+        <div className="egrid mt-[clamp(2rem,3.5vw,3rem)] gap-y-8 border-t border-[var(--rule-strong)] pt-[clamp(1.5rem,2.5vw,2.25rem)]">
           <p className="label-mono col-span-12 text-neutral-600 lg:col-span-1">Proof</p>
 
           <p

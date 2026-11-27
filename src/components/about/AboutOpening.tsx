@@ -52,7 +52,7 @@ export function AboutOpening() {
         <figure className="egrid mt-[clamp(2rem,3.5vw,3rem)] gap-y-6">
           <blockquote
             data-reveal
-            className="col-span-12 border-t border-ink-900/22 pt-7 lg:col-span-9 lg:col-start-2"
+            className="col-span-12 border-t border-[var(--rule-strong)] pt-7 lg:col-span-9 lg:col-start-2"
           >
             <p className="font-display text-editorial text-ink-900">
               {positioning.headline}

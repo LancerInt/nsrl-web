@@ -139,7 +139,7 @@ export function HomeHero() {
             {/* The scope sentence. Around 62 characters a line, inside the
                 55–70 the brief asks for. */}
             <p className="mt-6 max-w-[33rem] text-lead text-ink-100">
-              One accredited laboratory, {numberWord(disciplines.length)} scientific
+              One laboratory, {numberWord(disciplines.length)} scientific
               divisions. A substance that arrives for chemistry moves through
               toxicology, ecotoxicology and entomology without leaving our custody.
             </p>
@@ -156,7 +156,10 @@ export function HomeHero() {
         </div>
       </div>
 
-      {/* Recorded figures, at the foot of the hero. */}
+      {/* Recorded figures, at the foot of the hero. Hidden while the content
+          layer has none — the reference organisation's figures were removed
+          and NSRL's own are not yet supplied. */}
+      {scaleStats.length ? (
       <div aria-label="NSRL in numbers" role="group" className="border-t border-white/15">
         <div className="shell">
           <dl className="grid grid-cols-2 gap-x-8 gap-y-6 py-7 lg:grid-cols-4 lg:py-8">
@@ -181,6 +184,7 @@ export function HomeHero() {
           </dl>
         </div>
       </div>
+      ) : null}
     </section>
   );
 }

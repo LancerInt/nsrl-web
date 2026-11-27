@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { disciplines, getDiscipline } from "@/content/disciplines";
+import { getAccreditation } from "@/content/accreditations";
 import { imageFor, divisionImage } from "@/content/imagery";
 import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { cn, numberWord, pad } from "@/lib/utils";
 import { PageHero } from "@/components/ui/PageHero";
 import { PageNav, type PageNavItem } from "@/components/ui/PageNav";
 import { ActionLink } from "@/components/ui/ActionLink";
+import { enquiryHref } from "@/lib/enquiry";
 import { Section, SectionBody } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealText } from "@/components/ui/RevealText";
-import { SpecimenPlate } from "@/components/visuals/SpecimenPlate";
+import { Plate } from "@/components/visuals/Plate";
 import { DivisionHeroField } from "@/components/research/DivisionHeroField";
 import { CapabilityLedger } from "@/components/research/CapabilityLedger";
 import { SpecificationBand } from "@/components/research/SpecificationBand";
@@ -60,12 +62,16 @@ export default async function DivisionPage({ params }: PageProps) {
       discipline.instruments?.length,
   );
 
+  /* The credential band renders only for records actually in the register,
+     so the contents strip and numbering must ask the same question. */
+  const hasCredentials = discipline.accreditationRefs.some((ref) => getAccreditation(ref));
+
   /* Section numbering is computed so an absent band never leaves a gap. */
   const order = [
     "overview",
     "capabilities",
     ...(hasSpecs ? ["specifications"] : []),
-    "credentials",
+    ...(hasCredentials ? ["credentials"] : []),
     "alongside",
   ];
   const step = (key: string) => pad(order.indexOf(key) + 1);
@@ -185,7 +191,7 @@ export default async function DivisionPage({ params }: PageProps) {
            conversation. The destination is the existing enquiry route; no
            new submission behaviour is implied. */
         actions={
-          <ActionLink href="/contact" variant="solid">
+          <ActionLink href={enquiryHref({ division: discipline.slug })} variant="solid">
             {/* "an ecotoxicology study", not "a". Chosen on the sound of the
                 division's first letter rather than hardcoded, so the seventh
                 division to be added gets it right too. Vowel-letter is the
@@ -219,15 +225,12 @@ export default async function DivisionPage({ params }: PageProps) {
               desktop rather than 32vw — so the slot stops asking for a
               file wider than it can show.
             */}
-            <div className="relative aspect-[4/5] img-frame">
-              <SpecimenPlate
-                src={divisionPhoto.src}
-                alt={divisionPhoto.alt}
-                position={divisionPhoto.position}
-                sizes="(min-width: 1024px) 17rem, (min-width: 640px) 40vw, 90vw"
-                priority
-              />
-            </div>
+            <Plate
+              image={divisionPhoto}
+              ratio="portrait"
+              sizes="(min-width: 1024px) 17rem, (min-width: 640px) 40vw, 90vw"
+              priority
+            />
             <figcaption className="mt-3 space-y-1">
               <span className="label-mono block text-neutral-600">
                 Division {discipline.index} of {disciplines.length}
@@ -281,6 +284,7 @@ export default async function DivisionPage({ params }: PageProps) {
             <CapabilityLedger
               groups={discipline.capabilities}
               mode={variation.capabilityMode}
+              division={discipline.slug}
             />
           </div>
         </SectionBody>
@@ -296,11 +300,15 @@ export default async function DivisionPage({ params }: PageProps) {
 
       <CredentialStrip
         refs={discipline.accreditationRefs}
-        index={step("credentials")}
+        index={hasCredentials ? step("credentials") : ""}
         divisionName={discipline.name}
       />
 
-      <AdjacentRail slugs={discipline.adjacent} index={step("alongside")} />
+      <AdjacentRail
+        slugs={discipline.adjacent}
+        index={step("alongside")}
+        division={discipline.slug}
+      />
     </>
   );
 }

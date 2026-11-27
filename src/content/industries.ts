@@ -35,8 +35,6 @@ export const industries: Industry[] = [
       "Full registration packages — ecotoxicity, residue, environmental fate, metabolism and field efficacy",
     body: [
       "An agrochemical dossier is one of the hardest submissions in regulatory science: it has to satisfy authorities in several countries at once, each with a different view of which endpoints matter. We build the package as a single body of evidence rather than a stack of unrelated studies.",
-      "Reports from this programme have been accepted by regulatory agencies in the USA, UK, Japan, China, Brazil and India, and the laboratory is recognised by the Central Insecticides Board and Registration Committee.",
-      "The division's registration history includes India's first nano-fertiliser — a submission with no domestic precedent, assembled from the ground up.",
     ],
     /* SENASA and SENAVE dropped with their registrations: the register no
        longer carries either, so the site should not go on naming them as
@@ -90,7 +88,7 @@ export const industries: Industry[] = [
     seo: {
       title: "Agrochemical Testing | Ecotoxicity, Residue & Environmental Fate",
       description:
-        "GLP agrochemical registration studies: ecotoxicity, residue analysis, environmental fate, plant metabolism, crop safety and field efficacy. CIBRC recognised, with reports accepted in the USA, UK, Japan, China, Brazil and India.",
+        "Agrochemical registration studies: ecotoxicity, residue analysis, environmental fate, plant metabolism, crop safety and field efficacy.",
     },
   },
 

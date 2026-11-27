@@ -45,14 +45,14 @@ export function SectorRouting() {
               >
                 <Link
                   href={`/services/${industry.slug}`}
-                  className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-6 border-t border-[var(--rule)] py-6 transition-colors duration-500 hover:border-ink-900/40"
+                  className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-6 border-t border-[var(--rule)] py-6 transition-colors duration-200 hover:border-ink-900/40"
                 >
-                  <span className="label-mono tabular-nums text-neutral-550 transition-colors duration-400 group-hover:text-ink-700">
+                  <span className="label-mono tabular-nums text-neutral-550 transition-colors duration-200 group-hover:text-ink-700">
                     {industry.index}
                   </span>
 
                   <span>
-                    <span className="block font-display text-h1 text-ink-950 transition-colors duration-400 group-hover:text-ink-700">
+                    <span className="block font-display text-h1 text-ink-950 transition-colors duration-200 group-hover:text-ink-700">
                       {industry.name}
                     </span>
                     <span className="mt-3 block max-w-[46ch] text-small text-neutral-600">
@@ -65,7 +65,7 @@ export function SectorRouting() {
 
                   <ArrowRight
                     aria-hidden
-                    className="h-5 w-5 shrink-0 -translate-x-2 text-ink-700 opacity-0 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-x-0 group-hover:opacity-100"
+                    className="h-5 w-5 shrink-0 -translate-x-2 text-ink-700 opacity-0 transition-all duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-x-0 group-hover:opacity-100"
                   />
                 </Link>
               </li>

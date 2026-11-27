@@ -13,7 +13,7 @@ import { ProposalCta } from "@/components/products/ProposalCta";
 export const metadata: Metadata = pageMetadata({
   title: "Study Packages — Regulatory Study Sets, Assembled by Submission",
   description:
-    "Study packages assembled from NSRL's existing accredited catalogue: agrochemical registration, REACH and chemical compliance, and the food & feed safety panel.",
+    "Study packages assembled from NSRL's existing study catalogue: agrochemical registration, REACH and chemical compliance, and the food & feed safety panel.",
   path: "/products",
   keywords: [
     "agrochemical registration dossier",
@@ -66,12 +66,12 @@ export default function ProductsPage() {
                 <li key={pkg.slug}>
                   <a
                     href={`#${pkg.slug}`}
-                    className="group flex items-baseline gap-4 border-t border-[var(--rule)] py-3.5 transition-colors duration-400 hover:border-meniscus-500/60"
+                    className="group flex items-baseline gap-4 border-t border-[var(--rule)] py-3.5 transition-colors duration-200 hover:border-meniscus-500/60"
                   >
-                    <span className="label-mono shrink-0 tabular-nums text-neutral-550 transition-colors duration-400 group-hover:text-meniscus-600">
+                    <span className="label-mono shrink-0 tabular-nums text-neutral-550 transition-colors duration-200 group-hover:text-meniscus-600">
                       {pkg.index}
                     </span>
-                    <span className="text-small text-ink-800 transition-colors duration-400 group-hover:text-meniscus-600">
+                    <span className="text-small text-ink-800 transition-colors duration-200 group-hover:text-meniscus-600">
                       {pkg.name}
                     </span>
                   </a>

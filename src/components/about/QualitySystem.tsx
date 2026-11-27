@@ -1,5 +1,4 @@
 import { qualityPillars, qualitySystems } from "@/content/organisation";
-import { ActionLink } from "@/components/ui/ActionLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealText } from "@/components/ui/RevealText";
 import { pad } from "@/lib/utils";
@@ -31,9 +30,6 @@ export function QualitySystem() {
               Five commitments guide our work, supporting ethical research, responsible
               conduct and reliable study delivery.
             </p>
-            <ActionLink href="/downloads" variant="text" className="mt-5">
-              View quality credentials
-            </ActionLink>
           </div>
         </div>
 
@@ -54,7 +50,7 @@ export function QualitySystem() {
               {qualityPillars.map((pillar, i) => (
                 <div
                   key={pillar.title}
-                  className="group grid grid-cols-12 items-baseline gap-x-[clamp(1rem,1.8vw,2rem)] gap-y-2 border-b border-[var(--rule)] px-[clamp(1.25rem,3vw,2.5rem)] py-5 transition-colors duration-500 last:border-b-0 hover:bg-canvas-sunken/70"
+                  className="group grid grid-cols-12 items-baseline gap-x-[clamp(1rem,1.8vw,2rem)] gap-y-2 border-b border-[var(--rule)] px-[clamp(1.25rem,3vw,2.5rem)] py-5 transition-colors duration-200 last:border-b-0 hover:bg-canvas-sunken/70"
                 >
                   {/* The reference sits inside the <dt>, not beside it. As
                       a bare <span> it was a direct child of the `dl > div`
@@ -91,7 +87,7 @@ export function QualitySystem() {
               {qualitySystems.map((system, i) => (
                 <div
                   key={system.title}
-                  className="group grid grid-cols-12 items-baseline gap-x-[clamp(1rem,1.8vw,2rem)] gap-y-2 border-b border-[var(--rule)] px-[clamp(1.25rem,3vw,2.5rem)] py-5 transition-colors duration-500 last:border-b-0 hover:bg-canvas-raised"
+                  className="group grid grid-cols-12 items-baseline gap-x-[clamp(1rem,1.8vw,2rem)] gap-y-2 border-b border-[var(--rule)] px-[clamp(1.25rem,3vw,2.5rem)] py-5 transition-colors duration-200 last:border-b-0 hover:bg-canvas-raised"
                 >
                   <dt className="col-span-12 flex items-baseline gap-[clamp(1rem,1.8vw,2rem)] lg:col-span-5">
                     <span className="label-mono w-10 shrink-0 text-neutral-550 transition-colors duration-200 group-hover:text-ink-700 motion-reduce:transition-none">

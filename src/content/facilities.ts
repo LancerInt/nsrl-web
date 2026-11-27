@@ -10,13 +10,13 @@ export type Unit = {
   houses: string[];
 };
 
-/** One accredited site houses everything. */
+/** One site houses everything. */
 export const units: Unit[] = [
   {
     id: "salem",
     label: "The facility",
     title: "Salem, Tamil Nadu",
-    body: "A single accredited site houses everything — study direction, regulatory strategy and client services alongside the laboratories, the vivarium and the archive. Because chemistry, toxicology, ecotoxicology and entomology sit under one roof, a study moves between divisions without ever leaving our custody.",
+    body: "A single site houses everything — study direction, regulatory strategy and client services alongside the laboratories, the vivarium and the archive. Because chemistry, toxicology, ecotoxicology and entomology sit under one roof, a study moves between divisions without ever leaving our custody.",
     houses: [
       "Study direction",
       "Regulatory strategy",
@@ -44,7 +44,7 @@ export const environments: Environment[] = [
   {
     index: "01",
     title: "Animal housing",
-    spec: "70+ clean rooms",
+    spec: "Controlled environment",
     body: "Controlled temperature, humidity, lighting and ventilation, with continuous health and body-weight monitoring, supporting the small animal models the toxicology programme runs on.",
   },
   {
@@ -57,7 +57,7 @@ export const environments: Environment[] = [
     index: "03",
     title: "Aquatic & terrestrial systems",
     spec: "Flow-through",
-    body: "Flow-through aquatic systems, plant growth chambers, cold rooms and micro-applicators supporting twenty-six species across the ecotoxicology programme.",
+    body: "Flow-through aquatic systems, plant growth chambers, cold rooms and micro-applicators supporting the ecotoxicology programme's aquatic and terrestrial test species.",
   },
   {
     index: "04",

@@ -22,6 +22,12 @@ guideline number, statistic and address on this site comes from. NSRL's own
 domain (`nsrl.co.in`) did not resolve when the site was built, so nothing could
 be cross-checked against it.
 
+> **No BRF document or data may appear on this site** (client instruction,
+> 27 Nov 2026). Credentials, certificates, the acceptance record, headline
+> figures, DABT and "India's first / largest" claims were removed. The
+> method and guideline catalogues and descriptive copy below are still
+> reference-derived and await the client's decision.
+
 **Everything below is inherited from the reference material and must be confirmed
 or replaced by NSRL before this site goes live.** All of it lives in
 `src/content/` — no fact is hardcoded in a component, so each is a one-line edit.
@@ -33,8 +39,8 @@ or replaced by NSRL before this site goes live.** All of it lives in
 | Phone numbers | `src/content/site.ts` → `contact` | From reference site |
 | Three site addresses | `src/content/site.ts` → `locations` | From reference site |
 | Founder name and role | `src/content/organisation.ts` → `leadership` | From reference site |
-| All statistics (20,000 studies, 275 clients, 150,000 sq ft, 450 instruments, 350 staff, 70 clean rooms, 26 species) | `src/content/organisation.ts`, `facilities.ts` | From reference site |
-| The 4 remaining accreditations **and their certificate URLs** | `src/content/accreditations.ts` | From reference site — the certificate links point at the reference organisation's Google Drive and **must be repointed** |
+| All statistics (studies, clients, countries, floor area, instruments, staff, clean rooms, species) | `src/content/organisation.ts` | **Removed 27 Nov 2026** — they were BRF's. Arrays are empty; the bands hide until NSRL's own figures are entered |
+| Accreditations, certificate links/preview, acceptance record (FDA, EMA, six countries) | `src/content/accreditations.ts` | **Removed 27 Nov 2026** — every document was Bioscience Research Foundation's. Register is empty; the build refuses Google Drive certificate URLs |
 | Guideline numbers, test names, species, instruments | `src/content/disciplines.ts`, `industries.ts` | From reference site, reproduced verbatim |
 | One news article | `src/content/news.ts` → `articles` | From reference site |
 | One archive record with **no body** | `src/content/news.ts` → `archiveRecords` | Title and date are sourced; the body was never published, so none is shown |
@@ -84,9 +90,10 @@ buys them. They assert no new capability, but should still be reviewed.
 
 ## ⚠️ Open items from the 21 Oct 2026 content & imagery review
 
-The review document and its extraction archive are in
-`assets/NSRL-Content-and-Review/`. Everything in it that could be fixed in
-code has been. What remains needs either NSRL's own facts or assets that were
+The review document and its extraction archive (copies of the BRF reference
+site's pages) were deleted from the repository on 27 Nov 2026 under the
+no-BRF-material instruction; they remain only in git history. Everything in
+the review that could be fixed in code has been. What remains needs either NSRL's own facts or assets that were
 not delivered.
 
 ### Imagery — resolved 22 Oct 2026
@@ -288,6 +295,13 @@ otherwise. No colour grade is applied: the artwork is already rendered to
 this palette, and the filter that used to unify a dozen mismatched
 photographs would now only pull it off-brand.
 
+**One visual direction:** the cool-lit navy specimen set. The three
+warm-white kit stills (`public/images/editorial/`) are retained but no
+longer placed; toxicology, ecotoxicology and the Services sector image now
+use the navy set. Every image is mounted in `<Plate>` (three ratios, one
+radius, navy ground, 1px inner hairline, one soft foot) or the matching
+`img-frame` utility.
+
 Nothing is shared between slots. The old stock library had eleven files
 doing twenty-nine jobs, so one bench appeared on a sector card and a
 division page at different aspect ratios and no crop suited both. The two
@@ -330,19 +344,39 @@ licence and provenance note in `public/images/CREDITS.md`.
   screen-reader label resolves against the section instead, takes its static
   position from inside a 736px table, and pushes the whole document 330px
   wider than a phone viewport.
-- `[data-reveal]` only hides content once JavaScript has marked the document, so
-  a failed hydration never leaves a blank page.
+- **Nothing is ever hidden to be revealed.** `[data-reveal]` and the page
+  transition are transform-only (an 8px / 4px settle); neither touches
+  opacity. The old fade started every client navigation at opacity 0, which
+  was the blank, half-revealed content reported while scrolling, and held
+  back LCP on interior pages by roughly a second.
+- **Back and Forward restore exactly.** `ScrollManager` stores the position
+  per URL (including `?q=` on /research) when a link is followed and restores
+  it instantly after the route commits; `history.scrollRestoration` is
+  `manual` for that reason.
 - Anchor targets carry `scroll-margin-top`, so in-page links clear the fixed
-  header without any scroll interception.
-- **Forms have no backend, and now say so.** They validate client-side and
-  then compose a pre-filled `mailto:`. The enquiry button reads **"Compose
-  enquiry email"** and the helper text reads "you still need to send it",
-  because "Send enquiry" promised a submission this page cannot make — an
-  enquiry only reaches NSRL once the visitor sends the draft themselves, and
-  anything they abandon is simply lost.
+  header without any scroll interception. The element a link was aimed at
+  gets `data-arrived` (a teal edge on capability groups).
 
-  **This is the site's weakest point for lead capture and it is not a
-  labelling problem.** A real endpoint with server-side confirmation and
-  error handling is the fix; both forms carry a `TODO(nsrl):` marking
-  exactly where to POST, with the mailto kept as the fallback for when that
-  request fails. When it lands, the button reverts to "Send enquiry".
+## Enquiries — submission and the email draft
+
+`/api/enquiry` validates (same rules as the form, `src/lib/enquiry.ts`),
+drops honeypot submissions, rate-limits per address, and delivers through
+whichever transport is configured in `src/lib/enquiry-delivery.ts`:
+
+| Variable | Effect |
+|---|---|
+| `ENQUIRY_WEBHOOK_URL` | POST each enquiry as JSON to this URL (CRM intake, automation, chat workflow) |
+| `ENQUIRY_WEBHOOK_SECRET` | Optional; sent as `Authorization: Bearer …` |
+| `RESEND_API_KEY` + `ENQUIRY_FROM` (+ `ENQUIRY_TO`) | Send an email through Resend instead; `ENQUIRY_TO` defaults to the public inbox |
+
+**Nothing is configured yet**, so the API answers `503` and the contact page
+offers the email draft as its primary, labelled route ("Online submission is
+not connected yet … Nothing is sent until you send it from there"). The
+contact page is static, so the variables must be present **at build time**
+for the page to switch to "Send enquiry"; the email draft then stays
+available as a secondary, labelled option and as the failure fallback.
+
+Context travels in the query string — `/contact?division=…&sector=…&method=…`
+— built only by `enquiryHref()`. The form accepts only real division and
+sector slugs and caps the method text, so a crafted link cannot inject
+options.

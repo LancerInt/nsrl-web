@@ -38,7 +38,7 @@ export function AuditNote() {
               style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}
               className="measure mt-6 text-body text-neutral-600"
             >
-              Client services and every laboratory function on this page sit at one accredited
+              Client services and every laboratory function on this page sit at one
               site in Salem, Tamil Nadu. Tell us which divisions and which study type you need to
               see, and we will scope the visit from there.
             </p>

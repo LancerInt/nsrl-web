@@ -37,7 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/facilities", 0.8, "monthly"),
     entry("/services", 0.8, "monthly"),
     entry("/products", 0.8, "monthly"),
-    entry("/downloads", 0.8, "monthly"),
     entry("/contact", 0.8, "yearly"),
   ];
 

@@ -9,7 +9,8 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealText } from "@/components/ui/RevealText";
 import { SpecChips } from "@/components/ui/SpecList";
-import { SpecimenPlate } from "@/components/visuals/SpecimenPlate";
+import { Plate } from "@/components/visuals/Plate";
+import { ConceptualLabel } from "@/components/visuals/ConceptualLabel";
 
 /**
  * The sectors as ledger entries rather than cards.
@@ -41,20 +42,13 @@ export function SectorLedger() {
           </p>
         </div>
 
-        {/* 16:9 at every width now, because that is the delivered ratio of
-            the still life this frame holds. The 4:3 it used at `lg` was cut
-            for a 4:3 source; applied to a 16:9 file it would crop a quarter
-            of the width away, and the quarter nearest the subject. */}
-        <div
-          data-reveal="scale"
-          className="relative col-span-12 aspect-[16/9] img-frame lg:col-span-5 lg:col-start-8"
-        >
-          <SpecimenPlate
-            src={images[servicesOverviewImage].src}
-            alt={images[servicesOverviewImage].alt}
-            position={images[servicesOverviewImage].position}
+        <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+          <Plate
+            image={images[servicesOverviewImage]}
+            ratio="landscape"
             sizes="(min-width: 1024px) 40vw, 100vw"
           />
+          <ConceptualLabel className="mt-2.5" />
         </div>
       </div>
 
@@ -70,10 +64,10 @@ export function SectorLedger() {
               id={industry.slug}
               data-reveal
               style={{ "--reveal-delay": `${i * 0.05}s` } as React.CSSProperties}
-              className="group scroll-mt-32 border-t border-[var(--rule)] transition-colors duration-500 hover:border-ink-900/40"
+              className="group scroll-mt-32 border-t border-[var(--rule)] transition-colors duration-200 hover:border-ink-900/40"
             >
               <div className="egrid gap-y-9 py-[clamp(2.5rem,5vw,4.5rem)]">
-                <p className="col-span-12 font-display text-[clamp(2.75rem,4.6vw,4.25rem)] font-medium leading-none tracking-[-0.014em] tabular-nums text-neutral-550 transition-colors duration-500 group-hover:text-ink-700 lg:col-span-1">
+                <p className="col-span-12 font-display text-[clamp(2.75rem,4.6vw,4.25rem)] font-medium leading-none tracking-[-0.014em] tabular-nums text-neutral-550 transition-colors duration-200 group-hover:text-ink-700 lg:col-span-1">
                   {industry.index}
                 </p>
 
@@ -81,12 +75,12 @@ export function SectorLedger() {
                   <h3 className="font-display text-d4 text-ink-950">
                     <Link
                       href={`/services/${industry.slug}`}
-                      className="inline-flex items-start gap-3 transition-colors duration-400 hover:text-ink-700"
+                      className="inline-flex items-start gap-3 transition-colors duration-200 hover:text-ink-700"
                     >
                       {industry.name}
                       <ArrowUpRight
                         aria-hidden
-                        className="mt-1.5 h-6 w-6 shrink-0 transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        className="mt-1.5 h-6 w-6 shrink-0 transition-transform duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       />
                     </Link>
                   </h3>
@@ -110,7 +104,7 @@ export function SectorLedger() {
                       <li key={division.slug}>
                         <Link
                           href={`/research/${division.slug}`}
-                          className="flex items-baseline justify-between gap-5 border-t border-[var(--rule)] py-3 text-small text-ink-800 transition-colors duration-400 hover:border-ink-900/40 hover:text-ink-700"
+                          className="flex items-baseline justify-between gap-5 border-t border-[var(--rule)] py-3 text-small text-ink-800 transition-colors duration-200 hover:border-ink-900/40 hover:text-ink-700"
                         >
                           <span>{division.name}</span>
                           <span className="label-mono shrink-0 tabular-nums text-neutral-550">

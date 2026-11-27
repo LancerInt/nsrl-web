@@ -28,6 +28,8 @@ function groupByCategory(items: Accreditation[]) {
  * every row a link into /downloads where the certificate itself is published.
  */
 export function AccreditationSummary() {
+  /* Hidden while the register is empty — see content/accreditations.ts. */
+  if (!accreditations.length) return null;
   const groups = groupByCategory(accreditations);
 
   return (

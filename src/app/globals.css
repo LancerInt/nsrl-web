@@ -341,6 +341,23 @@
     color: inherit;
   }
 
+  /* One icon weight. Lucide defaults to 2px, which reads heavier than the
+     1px rules and 500-weight type around it; every icon on the site takes
+     this unless a call site has a reason not to. */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+
+  /* One clear control per search field. Chromium and Safari draw their own
+     cancel glyph inside `type="search"`, which sat beside the labelled
+     button and gave the field two different ways to clear it — the native
+     one too small to hit and invisible to some screen readers. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   hr {
     border: 0;
     border-top: 1px solid var(--rule);
@@ -435,6 +452,44 @@
   text-transform: none;
 }
 
+/* The one text-entry control: inputs, selects, textareas and the search
+   field all resolve here, so rest, hover, focus, invalid and disabled are
+   identical everywhere. Focus adds an accent border *and* the global ring,
+   because a border change alone is a 1px cue. */
+@utility field-control {
+  display: block;
+  width: 100%;
+  min-height: var(--control-h);
+  border-radius: var(--radius-control);
+  border: 1px solid color-mix(in oklab, var(--color-ink-900) 18%, transparent);
+  background-color: var(--color-canvas-raised);
+  padding: 0.625rem 0.875rem;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink-950);
+  transition: border-color 0.15s var(--ease-out-quart), background-color 0.15s var(--ease-out-quart);
+
+  &::placeholder {
+    color: var(--color-neutral-550);
+  }
+  &:hover {
+    border-color: color-mix(in oklab, var(--color-ink-900) 36%, transparent);
+  }
+  &:focus-visible,
+  &:focus {
+    border-color: var(--color-meniscus-500);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-alert-500);
+    background-color: var(--color-alert-50);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-canvas-sunken);
+    color: var(--color-neutral-550);
+  }
+}
+
 /* Text that is masked and revealed line-by-line. */
 @utility reveal-mask {
   display: block;
@@ -521,8 +576,18 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  background-color: var(--color-ink-900);
+  /* The same edge as <Plate>: a soft lift and a 1px inner hairline. */
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-deep-raised);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    pointer-events: none;
+  }
 }
 
 /* Directional navy overlay.
@@ -623,80 +688,45 @@
 }
 
 /* --------------------------------------------------------------------------
-   Reveal primitives â€” driven by IntersectionObserver via useReveal().
+   Reveal primitives — driven by IntersectionObserver via useReveal().
 
-   Content is visible by default and the animation is pure enhancement. The
-   hidden state is gated on `[data-armed]`, an attribute the hook sets *only*
-   on elements that start below the fold; nothing else is ever hidden, by
-   anything, at any point. A no-JS visitor, a blocked bundle, a failed
-   hydration, a restored mid-page scroll position and an observer that never
-   fires all end in the same place: the words are on the screen.
-
-   `transition: none` while armed makes arming instantaneous â€” the element
-   must not be seen fading out on its way to being hidden. The transition is
-   declared on the revealed state instead, which is the one that animates.
+   Transform only. Nothing on the site is ever hidden in order to be
+   revealed: an armed element is fully opaque and merely sits 8px low, then
+   settles. The previous contract faded from opacity 0, and every route
+   change started the whole page transparent — measured at 0% opacity on
+   the first frame of a client navigation and still at 57% after 60ms. That
+   was the blank, half-revealed content reported while scrolling and
+   navigating. A settle that cannot hide anything cannot produce it.
    -------------------------------------------------------------------------- */
 @layer components {
   html.js [data-reveal][data-armed] {
-    opacity: 0;
-    transform: translate3d(0, var(--reveal-y, 0.625rem), 0);
+    transform: translate3d(0, 0.5rem, 0);
     transition: none;
-    will-change: opacity, transform;
-  }
-
-  html.js [data-reveal="scale"][data-armed] {
-    transform: translate3d(0, var(--reveal-y, 0.625rem), 0) scale(0.99);
   }
 
   html.js [data-reveal].is-inview {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    /* Short, and the same curve as every other transition on the site. A
-       reveal is a hint that something arrived, not an event in itself.
-
-       Two decisions worth keeping:
-
-       The stagger rides the *transform* only. A delay on opacity is a
-       window during which the element is fully transparent while already
-       being treated as revealed â€” which is precisely the blank section
-       this whole mechanism was reported for. Opacity therefore starts
-       immediately, every time, and the stagger survives as a difference in
-       how far each element still has to travel.
-
-       The delay is capped here rather than at the call sites. Roughly
-       twenty-five components stagger their children, and a long
-       directory at 60ms a row would take most of a second to finish
-       arriving, the last row visibly lagging the first. `min()` holds
-       every stagger to 80ms however large an index a call site multiplies
-       up. */
-    transition:
-      opacity 0.35s var(--ease-out-quart),
-      transform 0.4s var(--ease-out-quart) min(var(--reveal-delay, 0s), 0.06s);
-    will-change: auto;
+    transform: none;
+    transition: transform 0.3s var(--ease-out-quart) min(var(--reveal-delay, 0s), 0.06s);
   }
 }
 
 /* --------------------------------------------------------------------------
-   Page transition â€” same contract as [data-reveal]: the server ships the page
-   fully visible and only a hydrated document animates it. Nothing is ever
-   inlined as opacity:0, so a failed or blocked bundle still paints the page.
-   The wrapper is keyed on the pathname, so the element is recreated on every
-   navigation and the animation replays.
+   Page transition — a 4px settle, no fade. The wrapper is keyed on the
+   pathname so the element is recreated and the animation replays, but the
+   page is legible from its first frame.
    -------------------------------------------------------------------------- */
 @keyframes page-enter {
   from {
-    opacity: 0;
-    transform: translate3d(0, 0.75rem, 0);
+    transform: translate3d(0, 0.25rem, 0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
 @layer components {
   html.js .page-enter {
-    animation: page-enter 0.55s var(--ease-out-expo);
+    animation: page-enter 0.2s var(--ease-out-quart);
   }
 }
 
@@ -727,15 +757,21 @@
   }
 
   html.js [data-reveal],
-  html.js [data-reveal][data-armed] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
+  html.js [data-reveal][data-armed],
   html.js .page-enter {
     animation: none !important;
-    opacity: 1 !important;
     transform: none !important;
   }
 }
 
+
+/* --------------------------------------------------------------------------
+   Arrival marker. A search result links straight to a capability group; the targeted block takes a teal rule down its
+   edge so the reader can see where the link put them. Static, not a flash:
+   it means "you are here", and it survives reduced motion unchanged.
+   -------------------------------------------------------------------------- */
+.cap-target[data-arrived] {
+  box-shadow: inset 3px 0 0 var(--color-meniscus-500);
+  background-color: color-mix(in oklab, var(--color-meniscus-500) 5%, transparent);
+  padding-inline-start: 1rem;
+}

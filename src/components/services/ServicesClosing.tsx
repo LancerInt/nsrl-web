@@ -72,13 +72,13 @@ export function ServicesClosing() {
           <div className="mt-7 flex flex-wrap items-baseline gap-x-10 gap-y-3">
             <a
               href={`tel:${contact.phoneHref}`}
-              className="font-display text-h2 text-ink-950 transition-colors duration-400 hover:text-ink-950"
+              className="font-display text-h2 text-ink-950 transition-colors duration-200 hover:text-ink-950"
             >
               {contact.phoneDisplay}
             </a>
             <a
               href={`mailto:${contact.email}`}
-              className="text-small text-neutral-600 underline decoration-white/25 underline-offset-4 transition-colors duration-400 hover:text-ink-950 hover:decoration-meniscus-500"
+              className="text-small text-neutral-600 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-ink-950 hover:decoration-meniscus-500"
             >
               {contact.email}
             </a>

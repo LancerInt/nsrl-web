@@ -8,7 +8,7 @@ export const site = {
   name: "NSRL",
   legalName: "NSRL Research Laboratories",
   shortDescription:
-    "A one-stop, fully equipped and accredited preclinical research laboratory serving agrochemical, industrial chemical and food and feed additive regulatory needs.",
+    "A one-stop, fully equipped preclinical research laboratory serving agrochemical, industrial chemical and food and feed additive regulatory needs.",
   tagline: "Complete preclinical research, start to finish.",
   url: "https://nsrl.co.in",
   locale: "en_IN",
@@ -149,26 +149,18 @@ export const primaryNav: NavGroup[] = [
   },
   {
     label: "Resources",
-    href: "/downloads",
+    href: "/products",
     panel: {
       intro: {
-        eyebrow: "Evidence on file",
-        title: "Every certificate, open for inspection.",
-        body: "Accreditation certificates, capability statements and the quality system that governs all of it.",
-        cta: { label: "Downloads", href: "/downloads" },
+        eyebrow: "Resources",
+        title: "How the laboratory works.",
+        body: "The quality system that governs every study, and the study packages assembled from the catalogue.",
+        cta: { label: "Quality system", href: "/about#quality-system" },
       },
       columns: [
         {
-          heading: "Documents",
+          heading: "Resources",
           links: [
-            {
-              label: "Accreditations & certificates",
-              href: "/downloads",
-              /* Names the standards, not just the register. "ISO/IEC 17025"
-                 is what a quality or regulatory reviewer scans a menu for,
-                 and it was reachable only two clicks in. */
-              description: "OECD GLP, ISO/IEC 17025 and sector approvals",
-            },
             { label: "Quality system", href: "/about#quality-system" },
             { label: "Study packages", href: "/products" },
           ],
@@ -210,7 +202,6 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     heading: "Resources",
     links: [
       { label: "Study packages", href: "/products" },
-      { label: "Downloads", href: "/downloads" },
       { label: "Contact", href: "/contact" },
     ],
   },

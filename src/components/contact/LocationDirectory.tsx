@@ -93,12 +93,12 @@ export function LocationDirectory() {
                       href={mapsUrl(location.lines)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/map mt-6 inline-flex items-center gap-2.5 border-b border-[var(--rule)] pb-2 font-display text-h3 text-ink-950 transition-colors duration-400 hover:border-ink-900/40 hover:text-ink-950"
+                      className="group/map mt-6 inline-flex items-center gap-2.5 border-b border-[var(--rule)] pb-2 font-display text-h3 text-ink-950 transition-colors duration-200 hover:border-ink-900/40 hover:text-ink-950"
                     >
                       Open in Google Maps
                       <ArrowUpRight
                         aria-hidden
-                        className="h-5 w-5 transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover/map:-translate-y-0.5 group-hover/map:translate-x-0.5"
+                        className="h-5 w-5 transition-transform duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover/map:-translate-y-0.5 group-hover/map:translate-x-0.5"
                       />
                       <span className="sr-only-focusable">(opens in a new tab)</span>
                     </a>

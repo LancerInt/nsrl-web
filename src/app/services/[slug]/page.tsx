@@ -7,7 +7,10 @@ import { getDiscipline, type Discipline } from "@/content/disciplines";
 import { imageFor, sectorPageImage } from "@/content/imagery";
 import { PageHero } from "@/components/ui/PageHero";
 import { PageNav } from "@/components/ui/PageNav";
-import { SpecimenPlate } from "@/components/visuals/SpecimenPlate";
+import { Plate } from "@/components/visuals/Plate";
+import { ConceptualLabel } from "@/components/visuals/ConceptualLabel";
+import { ActionLink } from "@/components/ui/ActionLink";
+import { enquiryHref } from "@/lib/enquiry";
 import { SectorHeroVisual } from "@/components/services/SectorHeroVisual";
 import { SectorBrief } from "@/components/services/SectorBrief";
 import { ServiceGroupSpec } from "@/components/services/ServiceGroupSpec";
@@ -86,15 +89,22 @@ export default async function SectorPage({ params }: SectorPageProps) {
           { label: "Frameworks", value: String(industry.frameworks.length) },
         ]}
         visual={<SectorHeroVisual />}
+        actions={
+          <ActionLink href={enquiryHref({ sector: industry.slug })} variant="solid">
+            Discuss a {industry.name.toLowerCase()} programme
+          </ActionLink>
+        }
         aside={
-          <figure className="relative img-frame aspect-[4/3]">
-            <SpecimenPlate
-              src={photo.src}
-              alt={photo.alt}
-              position={photo.position}
+          <figure>
+            <Plate
+              image={photo}
+              ratio="landscape"
               sizes="(min-width: 1024px) 33vw, 100vw"
               priority
             />
+            <figcaption>
+              <ConceptualLabel className="mt-2.5" />
+            </figcaption>
           </figure>
         }
       />

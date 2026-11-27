@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ContactHeroVisual } from "@/components/contact/ContactHeroVisual";
 import { EnquirySection } from "@/components/contact/EnquirySection";
 import { LocationDirectory } from "@/components/contact/LocationDirectory";
+import { isEnquiryDeliveryConfigured } from "@/lib/enquiry-delivery";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact — talk to NSRL about a study",
@@ -95,7 +96,11 @@ export default function ContactPage() {
           that was duplicating it. The full address stays in the location
           directory, which is the one place it is not a repeat. */}
 
-      <EnquirySection />
+      {/* Read at build time, like the rest of this static page: a deployment
+          that sets ENQUIRY_WEBHOOK_URL or RESEND_API_KEY + ENQUIRY_FROM
+          must be rebuilt for the page to offer submission. Until then the
+          page offers the email draft, which is the safe failure. */}
+      <EnquirySection deliveryEnabled={isEnquiryDeliveryConfigured()} />
       <LocationDirectory />
     </>
   );

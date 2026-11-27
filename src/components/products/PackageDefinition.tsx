@@ -86,9 +86,9 @@ export function PackageDefinition() {
                 key={clause.title}
                 data-reveal
                 style={{ "--reveal-delay": `${i * 0.08}s` } as React.CSSProperties}
-                className="group grid grid-cols-[auto_1fr] gap-x-6 border-t border-[var(--rule)] py-6 transition-colors duration-500 hover:border-ink-900/40"
+                className="group grid grid-cols-[auto_1fr] gap-x-6 border-t border-[var(--rule)] py-6 transition-colors duration-200 hover:border-ink-900/40"
               >
-                <span className="label-mono pt-2 text-neutral-550 transition-colors duration-400 group-hover:text-ink-950">
+                <span className="label-mono pt-2 text-neutral-550 transition-colors duration-200 group-hover:text-ink-950">
                   {pad(i + 1)}
                 </span>
                 <div>

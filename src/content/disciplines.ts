@@ -82,7 +82,7 @@ export const disciplines: Discipline[] = [
     overview:
       "Safety assessments to evaluate toxicity, irritation, sensitisation and potential health effects.",
     body: [
-      "Toxicology is the division the rest of the laboratory is built around. It runs under GLP certification, operates multiple vivaria, and is staffed by toxicologists holding DABT credentials — the board certification that regulators outside India look for first.",
+      "Toxicology is the division the rest of the laboratory is built around.",
       "The work spans the full duration axis. Acute studies resolve in days; subchronic and chronic programmes run for months; carcinogenicity bioassays run for years without a gap in the record. Multiple state-of-the-art inhalation chambers let us run inhalation toxicity studies on small animals, which is essential for evaluating airborne chemicals and inhaled drug products.",
       "Trace-level analytical support sits inside the division rather than beside it. LC-MS/MS, ICP-MS and GC-MS detect chemicals at the concentrations that matter for dose confirmation and tissue distribution, and a High-Throughput Screening platform front-loads the decisions that would otherwise cost a full study to answer.",
     ],
@@ -146,12 +146,12 @@ export const disciplines: Discipline[] = [
       "Multiple inhalation chambers",
       "Advanced microscopy",
     ],
-    accreditationRefs: ["glp"],
+    accreditationRefs: [],
     adjacent: ["vivarium", "chemistry", "custom-studies"],
     seo: {
       title: "Toxicology Studies | GLP Acute, Chronic & Carcinogenicity",
       description:
-        "GLP-certified toxicology: acute, subchronic, chronic and carcinogenicity studies, inhalation chambers, DABT-credentialed toxicologists and LC-MS/MS, ICP-MS and GC-MS support.",
+        "Toxicology: acute, subchronic, chronic and carcinogenicity studies, inhalation chambers and LC-MS/MS, ICP-MS and GC-MS support.",
     },
   },
 
@@ -161,17 +161,16 @@ export const disciplines: Discipline[] = [
     name: "Ecotoxicology",
     family: "Safety & toxicology",
     summary:
-      "India's largest ecotoxicology department — 26 species across water, soil and air",
+      "Ecotoxicology across water, soil and air — aquatic, terrestrial and environmental-fate studies",
     overview:
       "Environmental safety studies assessing effects on aquatic organisms, terrestrial species and beneficial insects.",
     body: [
-      "This is India's largest ecotoxicology department, and the breadth is the point: 26 species spanning birds, fish, algae, plants, honeybees, earthworms, crustaceans, molluscs, collembolans, ladybugs and lacewings. An environmental risk assessment is only as credible as the number of trophic levels behind it.",
-      "The division works to GLP and NABL standards, and its regulatory history includes registering India's first nano-fertiliser — a dossier with no domestic precedent to follow.",
+      "The breadth is the point: test organisms spanning birds, fish, algae, plants, honeybees, earthworms, crustaceans, molluscs, collembolans, ladybugs and lacewings. An environmental risk assessment is only as credible as the number of trophic levels behind it.",
       "Aquatic, terrestrial and environmental-fate work runs in parallel rather than in sequence. Flow-through systems, plant growth chambers, cold rooms and micro-applicators let a single substance be characterised for acute aquatic toxicity, soil degradation and adsorption behaviour inside one programme.",
     ],
     claim: {
-      value: "26",
-      unit: "species",
+      value: "Water · soil",
+      unit: "Test systems",
       caption: "Across birds, fish, algae, plants, pollinators and soil fauna",
     },
     capabilities: [
@@ -251,12 +250,12 @@ export const disciplines: Discipline[] = [
       "Mussels and snails",
     ],
     speciesLabel: "Organism groups",
-    accreditationRefs: ["glp", "nabl"],
+    accreditationRefs: [],
     adjacent: ["entomology", "chemistry", "microbiology"],
     seo: {
       title: "Ecotoxicology Testing | Aquatic, Terrestrial & Environmental Fate",
       description:
-        "India's largest ecotoxicology department. 26 species, GLP and NABL accredited, covering OECD 201–314 aquatic, terrestrial and environmental fate studies.",
+        "Ecotoxicology covering OECD 201–314 aquatic, terrestrial and environmental fate studies.",
     },
   },
 
@@ -271,7 +270,7 @@ export const disciplines: Discipline[] = [
       "Analytical testing for composition, purity, residues, physicochemical properties and storage stability.",
     body: [
       "Chemistry is the division no study can proceed without. Identity, purity, concentration and stability are established here, and every dose administered anywhere in the laboratory traces back to a chemistry result.",
-      "The GLP-certified laboratory runs HPLC, GC-MS/MS, LC-MS/MS, ICP-MS, FTIR, NMR, DSC and TGA — a spread that covers organic and inorganic, volatile and involatile, thermal and spectroscopic characterisation without outsourcing a step.",
+      "The laboratory runs HPLC, GC-MS/MS, LC-MS/MS, ICP-MS, FTIR, NMR, DSC and TGA — a spread that covers organic and inorganic, volatile and involatile, thermal and spectroscopic characterisation without outsourcing a step.",
       "Method development and validation, impurity profiling and characterisation, five-batch analysis and stability programmes are handled end to end, with samples and data archived for ten years.",
     ],
     claim: {
@@ -326,7 +325,7 @@ export const disciplines: Discipline[] = [
       "DSC",
       "TGA",
     ],
-    accreditationRefs: ["glp", "nabl"],
+    accreditationRefs: [],
     adjacent: ["toxicology", "ecotoxicology", "microbiology"],
     seo: {
       title: "Analytical Chemistry Services | HPLC, LC-MS/MS, ICP-MS & NMR",
@@ -345,13 +344,13 @@ export const disciplines: Discipline[] = [
     overview:
       "Microbial identification, viable counts, contamination testing and evaluation of biological activity.",
     body: [
-      "The microbiology division is certified by NGCMA for GLP and accredited by NABL to ISO/IEC 17025, and operates under Good Laboratory Practice with recognition from the FDA and EMA.",
       "Its method set is deliberately standard-anchored. Sterility runs to ISO 11737-1:2018 and USP 71; endotoxin to USP 85; microbial limits to ISO 4833-1:2013; susceptibility to ISO 20776-1:2019. Naming the method is how a result travels across borders intact.",
       "Alongside routine release testing, the division carries preservation efficacy challenge testing, biofilm and water testing, cleanroom monitoring, and cleaning and sanitisation validation — the work that keeps a manufacturing site inside its own specification.",
     ],
     claim: {
-      value: "GLP · NABL",
-      caption: "Three independent accreditations governing one method set",
+      value: "ISO · USP · OECD",
+      unit: "Methods to",
+      caption: "Sterility, endotoxin and microbial limits worked to published standards",
     },
     capabilities: [
       {
@@ -454,12 +453,12 @@ export const disciplines: Discipline[] = [
       "OECD 471",
       "OECD 473",
     ],
-    accreditationRefs: ["glp", "nabl"],
+    accreditationRefs: [],
     adjacent: ["chemistry", "toxicology", "custom-studies"],
     seo: {
       title: "Microbiology Testing | Sterility, Endotoxin & Environmental Monitoring",
       description:
-        "GLP- and NABL-accredited microbiology. Sterility to ISO 11737-1 and USP 71, endotoxin to USP 85, microbial limits, susceptibility testing, biofilm, water and cleanroom monitoring.",
+        "Microbiology: sterility to ISO 11737-1 and USP 71, endotoxin to USP 85, microbial limits, susceptibility testing, biofilm, water and cleanroom monitoring.",
     },
   },
 
@@ -521,7 +520,7 @@ export const disciplines: Discipline[] = [
        against, and naming nine of them read as a closed list when it is
        not one. */
     species: ["Agriculturally and economically important pest species"],
-    accreditationRefs: ["glp"],
+    accreditationRefs: [],
     adjacent: ["ecotoxicology", "chemistry", "custom-studies"],
     seo: {
       title: "Entomology Testing | Insecticide Efficacy, Repellency & Resistance",
@@ -545,8 +544,8 @@ export const disciplines: Discipline[] = [
       "The facility supports in vivo work in mice, rats, guinea pigs and rabbits — pharmacokinetic studies, and toxicity and efficacy assessments — alongside the toxicology programme that depends on it.",
     ],
     claim: {
-      value: "70+",
-      unit: "clean rooms",
+      value: "Controlled",
+      unit: "Housing",
       caption: "Under continuous environmental control and health monitoring",
     },
     capabilities: [
@@ -568,7 +567,7 @@ export const disciplines: Discipline[] = [
       },
     ],
     species: ["Mice", "Rats", "Guinea pigs", "Rabbits"],
-    accreditationRefs: ["glp"],
+    accreditationRefs: [],
     adjacent: ["toxicology", "custom-studies", "chemistry"],
     seo: {
       title: "Vivarium | Environmentally Controlled Animal Facility",
@@ -628,7 +627,7 @@ export const disciplines: Discipline[] = [
         items: ["Data analysis and reporting", "Biostatistics", "Regulatory support"],
       },
     ],
-    accreditationRefs: ["glp"],
+    accreditationRefs: [],
     adjacent: ["toxicology", "chemistry", "microbiology"],
     seo: {
       title: "Custom Preclinical Studies | Bespoke GLP Study Design",

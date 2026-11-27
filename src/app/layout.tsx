@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 import { JsonLd, organisationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ClosingCta } from "@/components/layout/ClosingCta";
+import { ClosingCtaGate } from "@/components/layout/ClosingCtaGate";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/system/MotionProvider";
 import { ScrollManager } from "@/components/system/ScrollManager";
@@ -45,15 +46,12 @@ export const metadata: Metadata = {
   keywords: [
     "contract research organisation",
     "preclinical CRO India",
-    "GLP laboratory",
-    "OECD GLP",
     "toxicology testing",
     "ecotoxicology",
     "entomology testing",
     "agrochemical registration",
     "REACH compliance testing",
     "food and feed additive testing",
-    "NABL ISO/IEC 17025",
   ],
   authors: [{ name: site.name }],
   creator: site.name,
@@ -140,7 +138,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollManager>
             <SiteHeader />
             <main id="main">{children}</main>
-            <ClosingCta />
+            <ClosingCtaGate>
+              <ClosingCta />
+            </ClosingCtaGate>
             <SiteFooter />
           </ScrollManager>
         </MotionProvider>

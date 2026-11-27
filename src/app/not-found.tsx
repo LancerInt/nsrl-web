@@ -44,7 +44,6 @@ const destinations = [
     note: `${industries.length} regulatory programmes`,
   },
   { href: "/facilities", label: "Facilities", note: "Units, environments and instruments" },
-  { href: "/downloads", label: "Downloads", note: "Accreditation certificates on file" },
   { href: "/contact", label: "Contact", note: "Request a proposal" },
 ];
 
@@ -138,18 +137,18 @@ export default function NotFound() {
                 >
                   <Link
                     href={item.href}
-                    className="group flex items-baseline gap-5 border-t border-[var(--rule)] py-5 transition-colors duration-500 [transition-timing-function:var(--ease-out-expo)] hover:border-ink-900/40"
+                    className="group flex items-baseline gap-5 border-t border-[var(--rule)] py-5 transition-colors duration-200 [transition-timing-function:var(--ease-out-expo)] hover:border-ink-900/40"
                   >
                     <span className="label-mono shrink-0 text-neutral-550">{pad(i + 1)}</span>
                     <span className="flex-1">
-                      <span className="block font-display text-h2 text-ink-950 transition-colors duration-400 [transition-timing-function:var(--ease-out-expo)] group-hover:text-ink-950">
+                      <span className="block font-display text-h2 text-ink-950 transition-colors duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:text-ink-950">
                         {item.label}
                       </span>
                       <span className="mt-1 block text-small text-neutral-600">{item.note}</span>
                     </span>
                     <span
                       aria-hidden
-                      className="mt-2 h-px w-6 shrink-0 bg-canvas-raised transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:w-10 group-hover:bg-ink-900"
+                      className="mt-2 h-px w-6 shrink-0 bg-canvas-raised transition-all duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:w-10 group-hover:bg-ink-900"
                     />
                   </Link>
                 </li>
@@ -164,13 +163,13 @@ export default function NotFound() {
           <p className="flex flex-wrap items-baseline gap-x-8 gap-y-2 font-display text-h3">
             <a
               href={`tel:${contact.phoneHref}`}
-              className="text-ink-950 transition-colors duration-400 [transition-timing-function:var(--ease-out-expo)] hover:text-ink-950"
+              className="text-ink-950 transition-colors duration-200 [transition-timing-function:var(--ease-out-expo)] hover:text-ink-950"
             >
               {contact.phoneDisplay}
             </a>
             <a
               href={`mailto:${contact.email}`}
-              className="text-ink-950 transition-colors duration-400 [transition-timing-function:var(--ease-out-expo)] hover:text-ink-950"
+              className="text-ink-950 transition-colors duration-200 [transition-timing-function:var(--ease-out-expo)] hover:text-ink-950"
             >
               {contact.email}
             </a>
@@ -198,10 +197,10 @@ export default function NotFound() {
                 <li key={discipline.slug}>
                   <Link
                     href={`/research/${discipline.slug}`}
-                    className="group flex items-baseline gap-4 border-t border-[var(--rule)] py-4 transition-colors duration-500 [transition-timing-function:var(--ease-out-expo)] hover:border-ink-900/40"
+                    className="group flex items-baseline gap-4 border-t border-[var(--rule)] py-4 transition-colors duration-200 [transition-timing-function:var(--ease-out-expo)] hover:border-ink-900/40"
                   >
                     <span className="label-mono shrink-0 text-neutral-550">{pad(i + 1)}</span>
-                    <span className="font-display text-h3 text-ink-950 transition-colors duration-400 [transition-timing-function:var(--ease-out-expo)] group-hover:text-ink-950">
+                    <span className="font-display text-h3 text-ink-950 transition-colors duration-200 [transition-timing-function:var(--ease-out-expo)] group-hover:text-ink-950">
                       {discipline.shortName ?? discipline.name}
                     </span>
                   </Link>
